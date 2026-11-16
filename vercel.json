@@ -4,6 +4,10 @@
   "installCommand": "cd frontend && npm install",
   "rewrites": [
     {
+      "source": "/n8n/:path*",
+      "destination": "https://n8n.aincuru.com/n8n/:path*"
+    },
+    {
       "source": "/((?!zohoverify).*)",
       "destination": "/index.html"
     }
