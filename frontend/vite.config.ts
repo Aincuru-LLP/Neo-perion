@@ -21,6 +21,12 @@ export default defineConfig(({ mode }) => ({
         changeOrigin: true,
         ws: true,
         rewrite: (path) => path.replace(/^\/n8n/, '') || '/',
+        configure: (proxy) => {
+          proxy.on('error', (err, _req, _res) => {
+            // Prevent Node from crashing on aborted requests or socket hang ups
+            console.warn('[vite proxy warning]:', err.message);
+          });
+        },
       },
     },
   },
