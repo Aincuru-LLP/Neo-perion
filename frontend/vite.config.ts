@@ -8,6 +8,14 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    proxy: {
+      '/n8n': {
+        target: 'http://127.0.0.1:5678',
+        changeOrigin: true,
+        ws: true,
+        rewrite: (path) => path.replace(/^\/n8n/, '') || '/',
+      },
+    },
   },
   plugins: [
     react(),
