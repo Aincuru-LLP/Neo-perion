@@ -8,6 +8,27 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    allowedHosts: [
+      "aincuru.com",
+      "www.aincuru.com",
+      "n8n.aincuru.com",
+      ".aincuru.com",
+      "localhost",
+    ],
+    proxy: {
+      '/n8n': {
+        target: 'http://127.0.0.1:5678',
+        changeOrigin: true,
+        ws: true,
+        rewrite: (path) => path.replace(/^\/n8n/, '') || '/',
+        configure: (proxy) => {
+          proxy.on('error', (err, _req, _res) => {
+            // Prevent Node from crashing on aborted requests or socket hang ups
+            console.warn('[vite proxy warning]:', err.message);
+          });
+        },
+      },
+    },
   },
   plugins: [
     react(),

@@ -1,0 +1,28 @@
+# ==============================================================================
+# Cloudflare Tunnel Configuration (Zero Trust)
+# Path on VPS: ~/.cloudflared/config.yml or /etc/cloudflared/config.yml
+# ==============================================================================
+
+tunnel: <YOUR-TUNNEL-UUID>
+credentials-file: /root/.cloudflared/<YOUR-TUNNEL-UUID>.json
+
+ingress:
+  # Route /n8n/ requests on aincuru.com to local n8n container
+  - hostname: aincuru.com
+    path: /n8n/*
+    service: http://127.0.0.1:5678
+    originRequest:
+      http2Origin: true
+      noTLSVerify: true
+
+  # Also support www.aincuru.com/n8n/*
+  - hostname: www.aincuru.com
+    path: /n8n/*
+    service: http://127.0.0.1:5678
+    originRequest:
+      http2Origin: true
+      noTLSVerify: true
+
+  # Fallback rule required by cloudflared (all non-matching traffic gets 404 from tunnel)
+  # Main site traffic continues to flow to Vercel via normal Cloudflare DNS
+  - service: http_status:404
