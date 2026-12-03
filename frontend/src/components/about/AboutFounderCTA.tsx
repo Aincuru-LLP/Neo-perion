@@ -3,12 +3,74 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
+/* ── Founder blob shape ───────────────────────────────────────────
+   Points measured from the reference design (0–1 = bounding box),
+   listed clockwise from the top. Turned into a smooth closed curve. */
+const BLOB_POINTS: number[][] = [
+  [0.310, 0.000], [0.456, 0.024], [0.561, 0.066], [0.680, 0.099],
+  [0.812, 0.137], [0.918, 0.194], [0.984, 0.279], [1.000, 0.393],
+  [0.997, 0.525], [0.984, 0.610], [0.971, 0.714], [0.931, 0.799],
+  [0.852, 0.875], [0.746, 0.932], [0.614, 0.974], [0.482, 0.996],
+  [0.350, 0.994], [0.218, 0.970], [0.125, 0.927], [0.053, 0.856],
+  [0.013, 0.790], [0.000, 0.724], [0.007, 0.658], [0.046, 0.601],
+  [0.079, 0.525], [0.095, 0.421], [0.095, 0.307], [0.106, 0.184],
+  [0.139, 0.090], [0.192, 0.028],
+];
+
+function buildSmoothPath(pts: number[][]): string {
+  const n = pts.length;
+  const f = (v: number) => v.toFixed(4);
+  let d = `M${f(pts[0][0])},${f(pts[0][1])}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n];
+    const p1 = pts[i];
+    const p2 = pts[(i + 1) % n];
+    const p3 = pts[(i + 2) % n];
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C${f(c1x)},${f(c1y)} ${f(c2x)},${f(c2y)} ${f(p2[0])},${f(p2[1])}`;
+  }
+  return d + 'Z';
+}
+
+const BLOB_PATH = buildSmoothPath(BLOB_POINTS);
+
+function BlobOutline({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 1 1"
+      preserveAspectRatio="none"
+      className={`pointer-events-none absolute overflow-visible ${className}`}
+      aria-hidden="true"
+    >
+      <path
+        d={BLOB_PATH}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
+}
+
 export function AboutFounderCTA() {
   return (
     <section className="relative py-20 md:py-32 overflow-hidden bg-manuscript-rustDeep border-t border-b border-manuscript-rustDeep">
       {/* ── Background Elements ────────────────────────────────────── */}
       <div className="absolute inset-0 bg-[url('/images/noise.png')] opacity-[0.03] mix-blend-overlay pointer-events-none" />
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-manuscript-gold/10 blur-[120px] rounded-full pointer-events-none" />
+
+      {/* Clip path used to cut the founder photo into the blob */}
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          <clipPath id="founderBlob" clipPathUnits="objectBoundingBox">
+            <path d={BLOB_PATH} />
+          </clipPath>
+        </defs>
+      </svg>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-6xl relative z-10 w-full box-border">
         <div className="grid md:grid-cols-12 gap-12 lg:gap-20 items-center">
@@ -52,24 +114,33 @@ export function AboutFounderCTA() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="md:col-span-6 lg:col-span-7 relative font-sans"
           >
-            {/* Elegant framing around the image */}
-            <div className="absolute -inset-4 border border-manuscript-gold/20 rounded-sm hidden md:block" />
-            <div className="absolute -inset-8 border border-manuscript-gold/10 rounded-sm hidden lg:block" />
-            
-            <div className="relative aspect-[4/5] md:aspect-square lg:aspect-[4/3] overflow-hidden rounded-sm bg-manuscript-ink/50 shadow-2xl">
-              <div className="absolute inset-0 bg-manuscript-gold/10 mix-blend-color z-10 pointer-events-none" />
-              <div className="absolute inset-0 bg-gradient-to-t from-manuscript-rustDeep via-transparent to-transparent z-10 pointer-events-none opacity-80" />
-              
-              <img 
-                src="/images/founder.jpg" 
-                alt="Founder of AINCURU"
-                className="w-full h-full object-cover filter grayscale-[30%] sepia-[10%] contrast-[1.1]"
-              />
-              
-              <div className="absolute bottom-6 left-6 z-20">
-                <p className="font-sans font-bold text-2xl md:text-3xl !text-manuscript-parchmentLight leading-none mb-1 tracking-tight">Vasantharaj S</p>
-                <p className="font-sans text-[11px] tracking-[0.2em] uppercase !text-manuscript-gold font-bold">Founder & CEO</p>
+            <div className="relative mx-auto w-full max-w-[380px] sm:max-w-[420px]">
+              {/* Thin wavy outlines around the blob */}
+              <BlobOutline className="-left-[3%] -top-[2%] w-[106%] h-[104%] text-manuscript-gold/50" />
+              <BlobOutline className="-left-[7%] -top-[1%] w-[106%] h-[103%] text-manuscript-gold/20 hidden sm:block" />
+
+              {/* Blob-shaped photo */}
+              <div
+                className="relative aspect-[5/7] overflow-hidden bg-manuscript-ink/50"
+                style={{ clipPath: 'url(#founderBlob)' }}
+              >
+                <div className="absolute inset-0 bg-manuscript-gold/10 mix-blend-color z-10 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-manuscript-rustDeep via-transparent to-transparent z-10 pointer-events-none opacity-80" />
+
+                <img
+                  src="/images/founder.jpg"
+                  alt="Founder of AINCURU"
+                  className="w-full h-full object-cover object-top filter grayscale-[30%] sepia-[10%] contrast-[1.1]"
+                />
+
+                <div className="absolute bottom-[9%] left-[14%] z-20">
+                  <p className="font-sans font-bold text-2xl sm:text-3xl !text-manuscript-parchmentLight leading-none mb-1 tracking-tight">Vasantharaj S</p>
+                  <p className="font-sans text-[11px] tracking-[0.2em] uppercase !text-manuscript-gold font-bold">Founder & CEO</p>
+                </div>
               </div>
+
+              {/* Sparkle */}
+             
             </div>
           </motion.div>
 
