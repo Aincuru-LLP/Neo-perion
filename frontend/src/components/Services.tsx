@@ -23,7 +23,7 @@ const CAPABILITIES: Capability[] = [
     features: ["RAG & agents", "LLM integration", "Observability"],
     cta: "Explore AI",
     href: "/services/ai-systems-automation",
-    image: "/images/3d_icon_ai.png",
+    image: "/images/3d_icon_ai.jpg",
   },
   {
     id: "02",
@@ -33,7 +33,7 @@ const CAPABILITIES: Capability[] = [
     features: ["MVP → scale", "SaaS platforms", "Full ownership"],
     cta: "Build product",
     href: "/services/enterprise-product-engineering",
-    image: "/images/3d_icon_product.png",
+    image: "/images/3d_icon_product.jpg",
   },
   {
     id: "03",
@@ -43,7 +43,7 @@ const CAPABILITIES: Capability[] = [
     features: ["React / Next.js", "PWAs", "Performance-first"],
     cta: "Build web",
     href: "/services/cloud-native-web-platforms",
-    image: "/images/3d_icon_web.png",
+    image: "/images/3d_icon_web.jpg",
   },
   {
     id: "04",
@@ -53,7 +53,7 @@ const CAPABILITIES: Capability[] = [
     features: ["AWS / GCP", "Kubernetes", "Monitoring"],
     cta: "Scale infra",
     href: "/services/intelligent-operations-automation",
-    image: "/images/3d_icon_cloud.png",
+    image: "/images/3d_icon_cloud.jpg",
   },
   {
     id: "05",
@@ -63,7 +63,7 @@ const CAPABILITIES: Capability[] = [
     features: ["Audits", "Due diligence", "Fractional CTO"],
     cta: "Get guidance",
     href: "/services/startup-to-scale-engineering",
-    image: "/images/3d_icon_consulting.png",
+    image: "/images/3d_icon_consulting.jpg",
   },
 ];
 

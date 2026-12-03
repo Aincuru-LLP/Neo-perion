@@ -21,7 +21,8 @@ export default function TiltedCard({
     showTooltip = true,
     overlayContent = null,
     displayOverlayContent = false,
-    objectPosition = 'center'
+    objectPosition = 'center',
+    imageRadius = '15px'
 }) {
     const ref = useRef(null);
     const x = useMotionValue(0);
@@ -103,11 +104,12 @@ export default function TiltedCard({
                 <motion.img
                     src={imageSrc}
                     alt={altText}
-                    className="absolute top-0 left-0 object-cover rounded-[15px] will-change-transform [transform:translateZ(0)]"
+                    className="absolute top-0 left-0 object-cover will-change-transform [transform:translateZ(0)]"
                     style={{
                         width: imageWidth,
                         height: imageHeight,
-                        objectPosition
+                        objectPosition,
+                        borderRadius: imageRadius
                     }}
                 />
 

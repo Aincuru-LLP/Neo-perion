@@ -93,10 +93,11 @@ export function AboutPeople() {
                   imageSrc={founder.img}
                   altText={founder.name}
                   captionText={founder.name}
-                  containerHeight="270px"
+                  containerHeight="240px"
                   containerWidth="100%"
-                  imageHeight="270px"
-                  imageWidth="100%"
+                  imageHeight="240px"
+                  imageWidth="240px"
+                  imageRadius="50%"
                   rotateAmplitude={10}
                   scaleOnHover={1.05}
                   showMobileWarning={false}
