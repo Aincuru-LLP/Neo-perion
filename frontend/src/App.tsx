@@ -2,11 +2,14 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
 import AboutPage from "./pages/AboutPage";
 import ServicesPage from "./pages/ServicesPage";
+import { CloudWebPlatformPage, WebServicesLayout } from "./pages/services/CloudWebPlatformPage";
+import { WebServiceCategoryPage } from "./pages/services/WebServiceCategoryPage";
+import { webServicesPath } from "./data/servicesData";
 import BlogPage from "./pages/BlogPage";
 import BlogPost from "./pages/BlogPost";
 import CaseStudies from "./pages/CaseStudies";
@@ -53,6 +56,12 @@ import { AdminLogin } from "@/pages/admin/AdminLogin";
 import { ErrorBoundary } from "@/components/shared/ErrorBoundary";
 
 const queryClient = new QueryClient();
+const previousWebServicesPath = "/services/cloud-native-web-platforms";
+
+function LegacyServiceRedirect({ from, to }: { from: string; to: string }) {
+  const { pathname, search, hash } = useLocation();
+  return <Navigate replace to={{ pathname: to + pathname.slice(from.length), search, hash }} />;
+}
 
 const App = () => (
   <HelmetProvider>
@@ -70,6 +79,12 @@ const App = () => (
               <Route path="/company/about" element={<AboutPage />} />
               <Route path="/company/founder-letter" element={<FounderLetter />} />
               <Route path="/services" element={<ServicesPage />} />
+              <Route path={previousWebServicesPath + "/*"} element={<LegacyServiceRedirect from={previousWebServicesPath} to={webServicesPath} />} />
+              <Route path="/services/enterprise-product-engineering" element={<LegacyServiceRedirect from="/services/enterprise-product-engineering" to="/services/product-development" />} />
+              <Route path={webServicesPath} element={<WebServicesLayout />}>
+                <Route index element={<CloudWebPlatformPage />} />
+                <Route path=":slug" element={<WebServiceCategoryPage />} />
+              </Route>
               <Route path="/services/:slug" element={<ServicePageTemplate />} />
               <Route path="/industries" element={<IndustriesPage />} />
               <Route path="/industries/:slug" element={<IndustryPageRouter />} />

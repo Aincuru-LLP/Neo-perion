@@ -46,8 +46,8 @@ export const desktopNavSections: DesktopSection[] = [
       {
         title: 'Product Engineering',
         items: [
-          { label: 'Enterprise Product', href: '/services/enterprise-product-engineering', icon: Blocks, description: 'End-to-end scalable product development.' },
-          { label: 'Cloud-Native Web', href: '/services/cloud-native-web-platforms', icon: Cloud, description: 'High-performance, secure web applications.' },
+          { label: 'Enterprise Product', href: '/services/product-development', icon: Blocks, description: 'End-to-end scalable product development.' },
+          { label: 'Cloud-Native Web', href: '/services/web-development', icon: Cloud, description: 'High-performance, secure web applications.' },
           { label: 'Mobile Engineering', href: '/services/mobile-product-engineering', icon: Smartphone, description: 'Native & React Native mobile experiences.' },
         ],
       },

@@ -32,7 +32,7 @@ const CAPABILITIES: Capability[] = [
     description: "We design, build, and ship complete products — from first architecture to launch and scale.",
     features: ["MVP → scale", "SaaS platforms", "Full ownership"],
     cta: "Build product",
-    href: "/services/enterprise-product-engineering",
+    href: "/services/product-development",
     image: "/images/3d_icon_product.jpg",
   },
   {
@@ -42,7 +42,7 @@ const CAPABILITIES: Capability[] = [
     description: "High-performance React/Next.js apps engineered for speed, accessibility, and conversion.",
     features: ["React / Next.js", "PWAs", "Performance-first"],
     cta: "Build web",
-    href: "/services/cloud-native-web-platforms",
+    href: "/services/web-development",
     image: "/images/3d_icon_web.jpg",
   },
   {

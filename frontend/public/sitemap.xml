@@ -127,16 +127,67 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.aincuru.com/services/enterprise-product-engineering</loc>
+    <loc>https://www.aincuru.com/services/product-development</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.aincuru.com/services/cloud-native-web-platforms</loc>
+    <loc>https://www.aincuru.com/services/web-development</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/website-strategy</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/website-ui-ux-design</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/business-websites</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/ecommerce-development</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/cms-development</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/web-apps-saas</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/ai-powered-websites</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/website-integrations</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/seo</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/analytics-conversion</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/website-performance</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/web-accessibility</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/website-security</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/cloud-hosting-devops</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/website-maintenance</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/website-redesign-migration</loc>
+  </url>
+  <url>
+    <loc>https://www.aincuru.com/services/web-development/engineering-support</loc>
   </url>
   <url>
     <loc>https://www.aincuru.com/services/mobile-product-engineering</loc>

@@ -1,3 +1,11 @@
+import {
+  Accessibility, Activity, AppWindow, Archive, BookOpen, Building2, Calendar, ChartColumn,
+  Cloud, CodeXml, Compass, Component, CreditCard, Database, FileText, Filter,
+  Flag, Gauge, Gift, HardDrive, Image, KeyRound, Keyboard, Languages,
+  Layers, LayoutDashboard, LayoutTemplate, ListChecks, Lock, Map, MessageCircle, MousePointer,
+  Network, Palette, PenTool, Pencil, Plug, RefreshCw, Search, ShieldCheck,
+  ShoppingCart, Sparkles, Store, Tag, Users, Volume2, Wrench,
+} from 'lucide-react';
 import { Code, Globe, Smartphone, BrainCircuit, Cpu, Workflow, Rocket, LucideIcon } from 'lucide-react';
 
 export interface ServiceData {
@@ -7,6 +15,8 @@ export interface ServiceData {
   tagline: string;
   color: string;
   icon: LucideIcon;
+  accent?: string;
+  scene?: string;
   description: string;
   heroHeadline: string;
   heroSubtext: string;
@@ -213,7 +223,7 @@ export const servicesData: ServiceData[] = [
   {
     id: 'enterprise-product-engineering',
     title: 'Enterprise Product Engineering',
-    slug: 'enterprise-product-engineering',
+    slug: 'product-development',
     tagline: 'END-TO-END ENGINEERING',
     color: '#F59E0B',
     icon: Code,
@@ -262,7 +272,7 @@ export const servicesData: ServiceData[] = [
   {
     id: 'cloud-native-web-platforms',
     title: 'Cloud-Native Web Platforms',
-    slug: 'cloud-native-web-platforms',
+    slug: 'web-development',
     tagline: 'HIGH-PERFORMANCE WEB',
     color: '#FB8C2A',
     icon: Globe,
@@ -437,3 +447,514 @@ export const servicesData: ServiceData[] = [
 export const getServiceBySlug = (slug: string): ServiceData | undefined => {
   return servicesData.find(service => service.slug === slug);
 };
+
+export const webServicesPath = '/services/web-development';
+
+export const webServicesHub = {
+  title: 'Web Services',
+  heroHeadline: "Websites and web platforms built to work for your business.",
+  heroSubtext: "From strategy and design to secure hosting and ongoing care, one team takes your web presence from plan to performance.",
+  ctaText: 'Start your project',
+};
+
+const webProcess: ServiceData['process'] = [
+  { step: '01', title: "Discover", description: "goals, audience, content and technical needs agreed up front." },
+  { step: '02', title: "Design", description: "wireframes and UI approved before development starts." },
+  { step: '03', title: "Build & test", description: "responsive, fast, secure and tested across devices." },
+  { step: '04', title: "Launch & care", description: "a planned go-live, then ongoing support and improvement." },
+];
+
+const webCategoryDefaults = {
+  process: webProcess,
+  ctaText: webServicesHub.ctaText,
+  accent: 'hsl(var(--primary))',
+};
+
+export const webCategories = [
+  {
+    ...webCategoryDefaults,
+    slug: "website-strategy",
+    title: "Website Strategy, Discovery & Planning",
+    tagline: "Website Strategy & Planning",
+    description: "Clear goals, pages and features before a line of code.",
+    icon: Compass,
+    scene: "folding-sitemap",
+    imageAlt: "A planner maps website pages with sticky notes.",
+    heroHeadline: "Plan the website before you build it.",
+    heroSubtext: "Discovery, structure and specifications that keep design and development aligned from day one.",
+    problem: {
+      headline: "Work starts before goals and content are clear.",
+      body: "Without a plan, projects change direction midway, pages are missing at launch and budgets stretch.",
+    },
+    solutions: [
+      { icon: Map, title: "Discovery & Digital Roadmap", valueLine: "Requirements, goals and a phased plan for your web presence." },
+      { icon: Network, title: "Information Architecture & Journeys", valueLine: "Sitemaps and user paths that lead visitors to act." },
+      { icon: FileText, title: "Specifications & Architecture", valueLine: "Functional and technical specs the build team can trust." },
+      { icon: Calendar, title: "Content, Migration & Launch Planning", valueLine: "What goes on each page, and how you go live safely." },
+    ],
+    caseStudy: { problem: "Work starts before goals and content are clear.", solution: "A planning workshop produces a page list and feature list.", result: '' },
+    faqs: [
+      { question: "Is discovery a separate engagement?", answer: "It can be. Many clients start with discovery and then continue into the build." },
+      { question: "What do we get at the end?", answer: "A sitemap, feature list, specifications and a launch plan." },
+      { question: "Do you research our competitors?", answer: "Yes. Competitor and reference research is part of discovery." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "website-ui-ux-design",
+    title: "Website UI/UX Design & Digital Experience",
+    tagline: "UI/UX Design",
+    description: "Interfaces that make it easy for visitors to act.",
+    icon: PenTool,
+    scene: "wireframe-layers",
+    imageAlt: "A designer works on a booking form prototype.",
+    heroHeadline: "Design that gets visitors to act.",
+    heroSubtext: "Custom UI and UX for websites, stores and dashboards, prototyped and tested before development.",
+    problem: {
+      headline: "Visitors struggle to find information or act.",
+      body: "Cluttered layouts and confusing steps make people leave before they enquire, book or buy.",
+    },
+    solutions: [
+      { icon: MousePointer, title: "UX Research, Wireframes & Prototypes", valueLine: "Plan and test the experience before it's built." },
+      { icon: Palette, title: "Website & Brand UI Design", valueLine: "Custom, responsive interfaces that reflect your brand." },
+      { icon: LayoutDashboard, title: "E-Commerce, Dashboard & Portal UI", valueLine: "Interfaces for buying, managing and reporting." },
+      { icon: Component, title: "Design Systems, Redesign & Accessible UX", valueLine: "Reusable components and inclusive refreshes of existing sites." },
+    ],
+    caseStudy: { problem: "Visitors struggle to find information or act.", solution: "A booking page is redesigned with fewer steps.", result: '' },
+    faqs: [
+      { question: "Will we see the design before development?", answer: "Yes. You review clickable prototypes first." },
+      { question: "Is it mobile-friendly?", answer: "Every design is responsive across phone, tablet and desktop." },
+      { question: "Can you work with our brand guidelines?", answer: "Yes, or we help create a design system if you don't have one." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "business-websites",
+    title: "Corporate, Business & Custom Website Development",
+    tagline: "Business Websites",
+    description: "Professional websites for companies of every size.",
+    icon: Building2,
+    scene: "browser-window",
+    imageAlt: "A business owner reviews an enquiry website.",
+    heroHeadline: "A website that represents your business properly.",
+    heroSubtext: "Corporate, startup and service-business websites that are clear, fast and built to generate enquiries.",
+    problem: {
+      headline: "The business has no clear or current online presence.",
+      body: "An outdated site, or no site at all, costs credibility and leads to competitors who look more established.",
+    },
+    solutions: [
+      { icon: Building2, title: "Corporate & Enterprise Websites", valueLine: "Professional sites for established and large organisations." },
+      { icon: Store, title: "SME, Startup & Service Websites", valueLine: "Focused websites that turn visitors into enquiries." },
+      { icon: Flag, title: "Campaign, Event & Microsites", valueLine: "Fast single-purpose sites for launches and events." },
+      { icon: Languages, title: "Multi-Language Sites & Rebuilds", valueLine: "Reach new regions, or rebuild an old site properly." },
+    ],
+    caseStudy: { problem: "The business has no clear or current online presence.", solution: "A service firm gets a website with an enquiry form.", result: '' },
+    faqs: [
+      { question: "Can we update the content ourselves?", answer: "Yes. We build on a CMS suited to your team (see CMS Development)." },
+      { question: "Do you support multiple languages?", answer: "Yes. Multi-language and multi-region sites are a core service." },
+      { question: "Will it be SEO-ready?", answer: "Yes. Technical SEO basics are included at launch." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "ecommerce-development",
+    title: "E-Commerce & Online Marketplace Development",
+    tagline: "E-Commerce & Marketplaces",
+    description: "Online stores and marketplaces that take orders for you.",
+    icon: ShoppingCart,
+    scene: "orbiting-parcel",
+    imageAlt: "A merchant packs orders beside an online store.",
+    heroHeadline: "Sell online without the manual work.",
+    heroSubtext: "Stores and marketplaces with smooth checkout, payments, inventory and delivery built in.",
+    problem: {
+      headline: "Orders and payments are handled by hand.",
+      body: "Taking orders over calls and messages limits sales and leads to stock and payment mistakes.",
+    },
+    solutions: [
+      { icon: ShoppingCart, title: "Online Stores (B2C, B2B, Digital)", valueLine: "Custom and platform-based stores for every model." },
+      { icon: Users, title: "Marketplaces & Subscriptions", valueLine: "Multi-vendor marketplaces and recurring-revenue commerce." },
+      { icon: CreditCard, title: "Checkout, Payments & Fulfilment", valueLine: "Cart, payment gateways, inventory, orders and shipping." },
+      { icon: Gift, title: "Growth & Personalisation", valueLine: "Promotions, loyalty, recommendations and sales reporting." },
+    ],
+    caseStudy: { problem: "Orders and payments are handled by hand.", solution: "A store takes online orders and updates stock.", result: '' },
+    faqs: [
+      { question: "Shopify, WooCommerce or custom?", answer: "We recommend based on your catalogue, scale and budget." },
+      { question: "Which payment gateways do you support?", answer: "Most major gateways. We confirm during discovery." },
+      { question: "Can multiple sellers use one store?", answer: "Yes. See Multi-vendor Marketplaces." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "cms-development",
+    title: "CMS & Content Platform Development",
+    tagline: "CMS Development",
+    description: "Update your own content without a developer.",
+    icon: FileText,
+    scene: "content-blocks",
+    imageAlt: "An editor organises pages in a content management system.",
+    heroHeadline: "Update your website without waiting on a developer.",
+    heroSubtext: "WordPress, headless and custom CMS builds that let your team publish safely and quickly.",
+    problem: {
+      headline: "Every content change needs a developer.",
+      body: "Small edits queue up behind development work, so the website falls behind the business.",
+    },
+    solutions: [
+      { icon: FileText, title: "WordPress & Custom CMS", valueLine: "The right content platform for your team." },
+      { icon: Layers, title: "Headless CMS", valueLine: "Manage content once and publish it anywhere." },
+      { icon: LayoutTemplate, title: "Themes, Templates & Plugins", valueLine: "Custom templates and extensions that fit your needs." },
+      { icon: Workflow, title: "Workflows, Multi-Site & Migration", valueLine: "Approvals, multi-brand setups, governance and CMS moves." },
+    ],
+    caseStudy: { problem: "Every content change needs a developer.", solution: "Staff publish news pages themselves.", result: '' },
+    faqs: [
+      { question: "Is WordPress secure enough?", answer: "Yes, when it's configured and maintained properly. We handle both." },
+      { question: "What is a headless CMS?", answer: "Content is managed in one place and delivered to a website, app or other channel." },
+      { question: "Can you move us off our current CMS?", answer: "Yes. CMS migration keeps your content and URLs intact." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "web-apps-saas",
+    title: "Web Application & SaaS Development",
+    tagline: "Web Apps & SaaS",
+    description: "Portals and platforms that replace spreadsheets.",
+    icon: AppWindow,
+    scene: "dashboard-panels",
+    imageAlt: "A customer checks an order in a web portal.",
+    heroHeadline: "Replace spreadsheets with software built for your workflow.",
+    heroSubtext: "Portals, dashboards, business systems and SaaS products, designed around how your team actually works.",
+    problem: {
+      headline: "Work runs on spreadsheets and messages.",
+      body: "Status lives in chats and files, so nobody has the full picture and customers keep asking for updates.",
+    },
+    solutions: [
+      { icon: AppWindow, title: "Custom Web Apps & SaaS", valueLine: "Bespoke web applications and SaaS products, from MVP up." },
+      { icon: LayoutDashboard, title: "Portals & Admin Dashboards", valueLine: "Customer, client, employee and admin portals." },
+      { icon: Database, title: "Business Systems", valueLine: "CRM, ERP modules, HRMS, inventory, LMS and records." },
+      { icon: Calendar, title: "Workflow, Booking & Community", valueLine: "Projects, approvals, bookings, memberships and marketplaces." },
+    ],
+    caseStudy: { problem: "Work runs on spreadsheets and messages.", solution: "Customers check order status in a portal.", result: '' },
+    faqs: [
+      { question: "Why custom instead of off-the-shelf?", answer: "When your process is your advantage, or existing tools force workarounds." },
+      { question: "Can it work on phones?", answer: "Yes. Apps are responsive, and PWAs can install like an app." },
+      { question: "Can we start small?", answer: "Yes. We often start with an MVP of the core workflow." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "ai-powered-websites",
+    title: "AI-Powered Websites & Intelligent Web Features",
+    tagline: "AI-Powered Websites",
+    description: "Sites that answer questions and capture leads.",
+    icon: Sparkles,
+    scene: "particle-orb",
+    imageAlt: "A visitor asks a website assistant a question.",
+    heroHeadline: "A website that answers, qualifies and converts.",
+    heroSubtext: "AI chat, smart search and personalisation that help visitors find what they need, any time.",
+    problem: {
+      headline: "Visitors leave without answers.",
+      body: "When questions go unanswered outside office hours, interested visitors simply leave.",
+    },
+    solutions: [
+      { icon: MessageCircle, title: "AI Chat, Support & Voice", valueLine: "Assistants that answer questions and support customers." },
+      { icon: Filter, title: "Lead Capture & Enquiry Processing", valueLine: "Qualify leads and route enquiries automatically." },
+      { icon: Search, title: "Smart Search, Discovery & Personalisation", valueLine: "Natural-language search and tailored content." },
+      { icon: Sparkles, title: "AI Content, Analytics & Agents", valueLine: "Content help, analytics insight and agent integration." },
+    ],
+    caseStudy: { problem: "Visitors leave without answers.", solution: "A website assistant answers questions and captures leads.", result: '' },
+    faqs: [
+      { question: "Can the chatbot use our own content?", answer: "Yes. It's grounded in your pages and documents." },
+      { question: "Will it send leads to our CRM?", answer: "Yes, through integration (see Integrations & APIs)." },
+      { question: "Can it be added to our existing site?", answer: "Usually, yes, without a rebuild." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "website-integrations",
+    title: "Website Integrations & API Engineering",
+    tagline: "Integrations & APIs",
+    description: "Connect your website to CRM, payments and more.",
+    icon: Plug,
+    scene: "connected-nodes",
+    imageAlt: "An engineer connects payment and accounting systems.",
+    heroHeadline: "Connect your website to everything it should talk to.",
+    heroSubtext: "CRM, ERP, payments, WhatsApp, email, calendars and more, all connected through reliable APIs.",
+    problem: {
+      headline: "Website data is copied into other tools.",
+      body: "Leads, orders and bookings are re-typed into other systems, which wastes time and causes errors.",
+    },
+    solutions: [
+      { icon: Plug, title: "Custom & Third-Party APIs", valueLine: "Build new APIs or connect existing services." },
+      { icon: CreditCard, title: "CRM, ERP & Payments", valueLine: "Sync leads, orders and payments automatically." },
+      { icon: Calendar, title: "Messaging, Social & Scheduling", valueLine: "WhatsApp, email/SMS, social, calendars and maps." },
+      { icon: HardDrive, title: "Analytics, SSO, Storage & Legacy", valueLine: "Tracking, single sign-on, cloud storage and older systems." },
+    ],
+    caseStudy: { problem: "Website data is copied into other tools.", solution: "Payments update accounting records.", result: '' },
+    faqs: [
+      { question: "Can you integrate a tool you haven't used before?", answer: "If it has an API or webhooks, yes." },
+      { question: "Is it secure?", answer: "We use authenticated connections and keep secrets server-side." },
+      { question: "What if an integration breaks?", answer: "Monitoring alerts us, and failed events can be retried." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "seo",
+    title: "SEO & Organic Search Optimization",
+    tagline: "SEO",
+    description: "Get found by the people searching for you.",
+    icon: Search,
+    scene: "lens-over-results",
+    imageAlt: "A specialist examines search listings with a magnifying glass.",
+    heroHeadline: "Be found by the people already searching for you.",
+    heroSubtext: "Technical, on-page, local and content SEO, plus readiness for AI-driven search.",
+    problem: {
+      headline: "People cannot find the website in search.",
+      body: "A site that doesn't show up in search depends entirely on ads and referrals.",
+    },
+    solutions: [
+      { icon: Search, title: "Technical SEO & Audits", valueLine: "Fix crawl, speed, sitemap, schema and indexing issues." },
+      { icon: FileText, title: "Keyword & Content SEO", valueLine: "Target real search intent with useful content." },
+      { icon: Globe, title: "Local, International & E-Commerce SEO", valueLine: "Rank in your city, your markets and your product categories." },
+      { icon: RefreshCw, title: "Migration SEO & AI Discovery", valueLine: "Keep rankings through redesigns and prepare for AI search." },
+    ],
+    caseStudy: { problem: "People cannot find the website in search.", solution: "Page titles, structure and local listings are improved.", result: '' },
+    faqs: [
+      { question: "How long does SEO take?", answer: "It builds over months. We report progress regularly." },
+      { question: "Do you guarantee rankings?", answer: "No one honestly can. We focus on proven fundamentals and transparent reporting." },
+      { question: "What is AI discovery readiness?", answer: "Making your content clear and structured, so AI search tools can understand and cite it." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "analytics-conversion",
+    title: "Website Analytics, Conversion & Growth Optimization",
+    tagline: "Analytics & Conversion",
+    description: "See what brings enquiries, and get more of them.",
+    icon: ChartColumn,
+    scene: "rising-bars",
+    imageAlt: "An analyst compares enquiry sources on a dashboard.",
+    heroHeadline: "Know what brings enquiries, then get more of them.",
+    heroSubtext: "Analytics, conversion tracking and testing that turn traffic data into decisions.",
+    problem: {
+      headline: "The business cannot see what brings enquiries.",
+      body: "Without tracking, marketing spend is a guess and nobody knows which pages or channels work.",
+    },
+    solutions: [
+      { icon: Tag, title: "Analytics & Tag Setup", valueLine: "Accurate analytics and tag management." },
+      { icon: Filter, title: "Conversion & Funnel Tracking", valueLine: "See where visitors convert and where they drop off." },
+      { icon: MousePointer, title: "CRO, A/B Testing & Heatmaps", valueLine: "Test changes and see how people use each page." },
+      { icon: ChartColumn, title: "Dashboards & Recommendations", valueLine: "Clear reports with next steps, not just charts." },
+    ],
+    caseStudy: { problem: "The business cannot see what brings enquiries.", solution: "Form submissions are tracked by traffic source.", result: '' },
+    faqs: [
+      { question: "Which analytics tools do you use?", answer: "We work with your preferred tools or recommend one." },
+      { question: "Is tracking privacy-compliant?", answer: "We set it up to respect consent and your cookie policy." },
+      { question: "Do you make the improvements too?", answer: "Yes. We recommend changes and can implement them." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "website-performance",
+    title: "Website Performance & Technical Optimization",
+    tagline: "Performance Optimisation",
+    description: "Faster pages that keep visitors on the site.",
+    icon: Gauge,
+    scene: "speed-dial",
+    imageAlt: "An engineer compresses image files beside a speed gauge.",
+    heroHeadline: "Faster pages. Fewer visitors lost.",
+    heroSubtext: "Speed, Core Web Vitals and scalability work across frontend, backend and infrastructure.",
+    problem: {
+      headline: "Slow pages cause visitors to leave.",
+      body: "Every extra second of loading costs attention, search ranking and sales.",
+    },
+    solutions: [
+      { icon: Gauge, title: "Page Speed & Core Web Vitals", valueLine: "Measure and fix what slows pages down." },
+      { icon: Image, title: "Frontend & Media Optimisation", valueLine: "Lighter images, scripts and rendering." },
+      { icon: Database, title: "Backend, Database & Caching", valueLine: "Faster APIs, queries, caching and CDN delivery." },
+      { icon: Activity, title: "Scalability & Load Testing", valueLine: "Make sure the site holds up under real traffic." },
+    ],
+    caseStudy: { problem: "Slow pages cause visitors to leave.", solution: "Large images and scripts are reduced to speed up pages.", result: '' },
+    faqs: [
+      { question: "How do you measure speed?", answer: "With standard tools such as Core Web Vitals, before and after." },
+      { question: "Will it affect the design?", answer: "Rarely. Most gains come from behind-the-scenes optimisation." },
+      { question: "Can you prepare for a traffic spike?", answer: "Yes, with load testing and scaling plans." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "web-accessibility",
+    title: "Accessibility & Inclusive Web Development",
+    tagline: "Accessibility",
+    description: "Websites everyone can use.",
+    icon: Accessibility,
+    scene: "moving-focus-ring",
+    imageAlt: "A designer navigates a form with a keyboard and speaker.",
+    heroHeadline: "A website everyone can use.",
+    heroSubtext: "Accessibility reviews and fixes for keyboard, screen-reader and low-vision users.",
+    problem: {
+      headline: "Some people cannot use the website.",
+      body: "Inaccessible forms, menus and media shut out customers and create compliance risk.",
+    },
+    solutions: [
+      { icon: Accessibility, title: "Accessibility Assessment", valueLine: "Find the barriers on your current site." },
+      { icon: Keyboard, title: "Semantic Code & Keyboard Access", valueLine: "Clean structure that works without a mouse." },
+      { icon: Volume2, title: "Screen Readers, Contrast & Media", valueLine: "Readable, perceivable content for all users." },
+      { icon: ListChecks, title: "Accessible Forms & Remediation", valueLine: "Fix forms and test that the fixes work." },
+    ],
+    caseStudy: { problem: "Some people cannot use the website.", solution: "Forms are made usable with a keyboard and screen reader.", result: '' },
+    faqs: [
+      { question: "Which standard do you follow?", answer: "We work to recognised WCAG guidelines." },
+      { question: "Can you fix an existing site?", answer: "Yes. We assess it first, then fix the issues by priority." },
+      { question: "Does accessibility help SEO?", answer: "Often, yes, because clean semantic structure helps both." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "website-security",
+    title: "Website Security & Application Assurance",
+    tagline: "Website Security",
+    description: "Protect your data, users and uptime.",
+    icon: ShieldCheck,
+    scene: "shield-rings",
+    imageAlt: "An engineer reviews a login screen beside a shield.",
+    heroHeadline: "Protect your data, your users and your uptime.",
+    heroSubtext: "Security reviews, testing and hardening for websites, web apps and APIs.",
+    problem: {
+      headline: "Weak settings expose data or cause downtime.",
+      body: "Outdated plugins, weak logins and open endpoints are common entry points for attacks.",
+    },
+    solutions: [
+      { icon: ShieldCheck, title: "Security Review & Testing", valueLine: "Find vulnerabilities before attackers do." },
+      { icon: Lock, title: "Auth, API & Upload Security", valueLine: "Secure logins, APIs and file uploads." },
+      { icon: KeyRound, title: "Data Protection & Hardening", valueLine: "HTTPS, headers, patching and hardened configuration." },
+      { icon: Archive, title: "Monitoring, Backup & Recovery", valueLine: "Detect issues early and recover quickly." },
+    ],
+    caseStudy: { problem: "Weak settings expose data or cause downtime.", solution: "Login and file upload checks are reviewed and fixed.", result: '' },
+    faqs: [
+      { question: "Do you do penetration testing?", answer: "We carry out web application security testing scoped to your site." },
+      { question: "Do you fix what you find?", answer: "Yes. Findings come with prioritised fixes." },
+      { question: "How often should we review security?", answer: "Regularly, and after major releases. Ongoing maintenance covers patching." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "cloud-hosting-devops",
+    title: "Cloud Hosting, Infrastructure & DevOps",
+    tagline: "Cloud Hosting & DevOps",
+    description: "Reliable hosting and safe, automated releases.",
+    icon: Cloud,
+    scene: "server-pipeline",
+    imageAlt: "An engineer deploys from a laptop to cloud servers.",
+    heroHeadline: "Reliable hosting. Releases without the fear.",
+    heroSubtext: "Cloud setup, CI/CD, monitoring and backups so your site stays up and updates go out safely.",
+    problem: {
+      headline: "Hosting is unreliable and releases are risky.",
+      body: "Manual deployments and fragile servers lead to downtime and stressful launches.",
+    },
+    solutions: [
+      { icon: Cloud, title: "Hosting, Cloud & Servers", valueLine: "The right hosting architecture, set up properly." },
+      { icon: Globe, title: "Domains, DNS & SSL", valueLine: "Clean domain, DNS and HTTPS configuration." },
+      { icon: Workflow, title: "CI/CD, Containers & IaC", valueLine: "Automated, repeatable deployments." },
+      { icon: Activity, title: "Monitoring, Backup, Migration & Cost", valueLine: "Stay up, recover fast and spend less." },
+    ],
+    caseStudy: { problem: "Hosting is unreliable and releases are risky.", solution: "Releases are automated with backups and monitoring.", result: '' },
+    faqs: [
+      { question: "Which cloud do you use?", answer: "AWS, Azure, Google Cloud or VPS, based on your needs." },
+      { question: "Can you move us from our current host?", answer: "Yes, with a planned migration and minimal downtime." },
+      { question: "Can you lower our hosting bill?", answer: "Cost optimisation reviews usage and right-sizes resources." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "website-maintenance",
+    title: "Website Maintenance, Support & Managed Services",
+    tagline: "Maintenance & Support",
+    description: "Updates, backups and fixes, handled.",
+    icon: Wrench,
+    scene: "gears",
+    imageAlt: "A technician checks website updates and backups.",
+    heroHeadline: "Your website, looked after.",
+    heroSubtext: "Updates, backups, fixes, monitoring and support from a team that owns it.",
+    problem: {
+      headline: "Nobody owns updates and fixes.",
+      body: "Without an owner, updates are skipped, bugs linger and small problems become outages.",
+    },
+    solutions: [
+      { icon: Wrench, title: "Routine Maintenance & Updates", valueLine: "Software, plugin and dependency updates." },
+      { icon: Pencil, title: "Fixes, Content & Enhancements", valueLine: "Bug fixes, page updates and new features." },
+      { icon: Activity, title: "Monitoring & Backups", valueLine: "Uptime, errors and backups, watched for you." },
+      { icon: Users, title: "Support & Administration", valueLine: "Technical support, admin tasks and documentation." },
+    ],
+    caseStudy: { problem: "Nobody owns updates and fixes.", solution: "Monthly updates, backups and fixes are handled.", result: '' },
+    faqs: [
+      { question: "Do you maintain sites you didn't build?", answer: "Yes, after a short technical review." },
+      { question: "How do we request changes?", answer: "Through an agreed support channel and process." },
+      { question: "Is it monthly?", answer: "Plans are usually monthly. Scope is agreed upfront." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "website-redesign-migration",
+    title: "Website Redesign, Migration & Digital Transformation",
+    tagline: "Redesign & Migration",
+    description: "Move on from an old site without losing what works.",
+    icon: RefreshCw,
+    scene: "flipping-screen",
+    imageAlt: "Two colleagues move content between website platforms.",
+    heroHeadline: "Move on from your old website without losing what works.",
+    heroSubtext: "Redesigns, platform migrations and modernisation that keep your content, URLs and rankings.",
+    problem: {
+      headline: "An old website limits the business.",
+      body: "Old platforms are slow, hard to update and can't support what the business needs now.",
+    },
+    solutions: [
+      { icon: Palette, title: "Complete Redesign", valueLine: "A fresh experience built on your existing strengths." },
+      { icon: Code, title: "Frontend & Backend Modernisation", valueLine: "Upgrade legacy technology safely." },
+      { icon: Database, title: "CMS, Store, Database & Hosting Migration", valueLine: "Move platforms with content and URLs intact." },
+      { icon: Workflow, title: "Digital Transformation", valueLine: "Digitise workflows and evolve your platform." },
+    ],
+    caseStudy: { problem: "An old website limits the business.", solution: "An old site is rebuilt while keeping important page addresses.", result: '' },
+    faqs: [
+      { question: "Will we lose our Google rankings?", answer: "We plan redirects and migration SEO to protect them." },
+      { question: "Can we redesign in phases?", answer: "Yes. Modernisation can happen section by section." },
+      { question: "Is our content moved for us?", answer: "Yes. Content migration is part of the service." },
+    ],
+  },
+  {
+    ...webCategoryDefaults,
+    slug: "engineering-support",
+    title: "Supporting Software Engineering Capabilities",
+    tagline: "Engineering Support",
+    description: "Extra frontend, backend and QA capacity.",
+    icon: CodeXml,
+    scene: "code-layers",
+    imageAlt: "Two engineers review code and handover notes.",
+    heroHeadline: "Engineering depth behind every project.",
+    heroSubtext: "Frontend, backend, database, QA and release engineering to strengthen your team or project.",
+    problem: {
+      headline: "Projects need reliable engineering support.",
+      body: "Gaps in skills or capacity slow delivery and let quality slip.",
+    },
+    solutions: [
+      { icon: Code, title: "Frontend & Backend Engineering", valueLine: "Experienced developers across the stack." },
+      { icon: Database, title: "Database, Auth & Integration", valueLine: "Solid data models, user management and integrations." },
+      { icon: ListChecks, title: "Testing, Code Review & Refactoring", valueLine: "Quality checks and cleaner, maintainable code." },
+      { icon: BookOpen, title: "Documentation & Release Management", valueLine: "Clear handover and controlled releases." },
+    ],
+    caseStudy: { problem: "Projects need reliable engineering support.", solution: "Code is reviewed and documented before handover.", result: '' },
+    faqs: [
+      { question: "Can you join our existing team?", answer: "Yes. We can work alongside your developers." },
+      { question: "Do you review code written by others?", answer: "Yes. Code review and refactoring is a standalone service." },
+      { question: "Do we get documentation?", answer: "Yes. Technical documentation is part of the handover." },
+    ],
+  },
+] satisfies (Pick<ServiceData, 'slug' | 'title' | 'tagline' | 'description' | 'heroHeadline' | 'heroSubtext' |
+  'icon' | 'accent' | 'scene' | 'problem' | 'caseStudy' | 'process' | 'faqs' | 'ctaText'> & { imageAlt: string; solutions: { icon: LucideIcon; title: string; valueLine: string }[] })[];
+
+export type WebCategory = (typeof webCategories)[number];
+
+export const webServiceGroups = [
+  { id: 'plan-design', title: 'Plan & Design', categories: webCategories.slice(0, 2) },
+  { id: 'build', title: 'Build', categories: webCategories.slice(2, 8) },
+  { id: 'grow', title: 'Grow', categories: webCategories.slice(8, 12) },
+  { id: 'run', title: 'Run', categories: webCategories.slice(12) },
+];
