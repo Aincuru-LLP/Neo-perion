@@ -58,7 +58,7 @@ function BlobOutline({ className = '' }: { className?: string }) {
 
 export function AboutFounderCTA() {
   return (
-    <section className="relative py-20 md:py-32 overflow-hidden bg-manuscript-rustDeep border-t border-b border-manuscript-rustDeep">
+    <section className="relative py-12 md:py-16 overflow-hidden bg-manuscript-rustDeep border-t border-b border-manuscript-rustDeep">
       {/* ── Background Elements ────────────────────────────────────── */}
       <div className="absolute inset-0 bg-[url('/images/noise.png')] opacity-[0.03] mix-blend-overlay pointer-events-none" />
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-manuscript-gold/10 blur-[120px] rounded-full pointer-events-none" />
@@ -82,8 +82,15 @@ export function AboutFounderCTA() {
             transition={{ duration: 0.7 }}
             className="md:col-span-6 lg:col-span-5 w-full box-border font-sans"
           >
-            <p className="font-sans text-[11px] font-bold uppercase tracking-[0.25em] !text-manuscript-gold mb-4">
-              08 · FOUNDER LETTER
+            {/* Eyebrow chip: glowing dot + gradient text */}
+            <p className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#FFD38A]/40 bg-[#FFD38A]/10 px-4 py-2 font-sans text-[13px] md:text-[14px] font-extrabold uppercase tracking-[0.24em]">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FFD38A] opacity-70" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FFD38A]" />
+              </span>
+              <span className="bg-gradient-to-r from-[#FFF1CC] via-[#FFD38A] to-[#FF9F6B] bg-clip-text !text-transparent">
+                08 · FOUNDER LETTER
+              </span>
             </p>
             <h2 className="font-sans font-bold text-3xl md:text-5xl lg:text-6xl leading-tight tracking-tight mb-8 !text-manuscript-parchmentLight break-words">
               There is more<br />to the story.
@@ -133,14 +140,21 @@ export function AboutFounderCTA() {
                   className="w-full h-full object-cover object-top filter grayscale-[30%] sepia-[10%] contrast-[1.1]"
                 />
 
-                <div className="absolute bottom-[9%] left-[14%] z-20">
-                  <p className="font-sans font-bold text-2xl sm:text-3xl !text-manuscript-parchmentLight leading-none mb-1 tracking-tight">Vasantharaj S</p>
-                  <p className="font-sans text-[11px] tracking-[0.2em] uppercase !text-manuscript-gold font-bold">Founder & CEO</p>
+                {/* Extra dark fade at the bottom so the name is clearly readable */}
+                <div className="absolute inset-x-0 bottom-0 z-10 h-[42%] bg-gradient-to-t from-[#3b140a]/90 via-[#3b140a]/50 to-transparent pointer-events-none" />
+
+                <div className="absolute bottom-[11%] left-[16%] z-20">
+                  {/* Name: white-to-gold gradient with soft shadow */}
+                  <p className="mb-3 bg-gradient-to-r from-white via-[#FFEBC2] to-[#FFC27A] bg-clip-text font-sans font-extrabold text-[28px] sm:text-[34px] !text-transparent leading-none tracking-tight [filter:drop-shadow(0_2px_10px_rgba(0,0,0,0.45))]">
+                    Vasantharaj S
+                  </p>
+                  {/* Role: bigger gold-gradient pill */}
+                  <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FFE9B8] via-[#FFD38A] to-[#FFB36B] px-4 py-2 font-sans text-[13px] sm:text-[15px] font-extrabold uppercase tracking-[0.16em] !text-[#4a170a] shadow-[0_6px_18px_rgba(0,0,0,0.30)]">
+                    <span className="text-[10px] leading-none">◆</span>
+                    Founder & CEO
+                  </span>
                 </div>
               </div>
-
-              {/* Sparkle */}
-             
             </div>
           </motion.div>
 
