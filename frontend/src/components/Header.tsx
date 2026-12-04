@@ -1,13 +1,40 @@
-import { useState, useRef, useEffect } from "react";
-import { Menu, X, ChevronDown, ChevronRight } from "lucide-react";
+import { useState, useRef, useEffect, type ComponentType } from "react";
+import {
+  ChevronDown,
+  ArrowUpRight,
+  ArrowRight,
+  Layers,
+  Sparkles,
+  Building2,
+  BrainCircuit,
+  Boxes,
+  Globe,
+  Cloud,
+  Compass,
+  Workflow,
+  BookOpen,
+  Factory,
+  Trophy,
+  Quote,
+  Briefcase,
+  Plane,
+  Newspaper,
+  ShieldCheck,
+  MessageCircle,
+  type LucideProps,
+} from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
+import { BrandLogo } from "@/components/BrandLogo";
 import { MobileNavigation } from "@/components/mobile/Navigation/MobileNavigation";
+
+type Icon = ComponentType<LucideProps>;
 
 interface Row {
   label: string;
   href: string;
+  icon: Icon;
   badge?: string;
   description?: string;
 }
@@ -15,6 +42,7 @@ interface Row {
 interface DropdownMenu {
   kind: "dropdown";
   label: string;
+  icon: Icon;
   panelTitle: string;
   description: string;
   viewAll: { label: string; href: string };
@@ -25,6 +53,7 @@ interface DirectLink {
   kind: "link";
   label: string;
   href: string;
+  icon: Icon;
 }
 
 type NavItem = DropdownMenu | DirectLink;
@@ -33,29 +62,57 @@ const NAV: NavItem[] = [
   {
     kind: "dropdown",
     label: "What we do",
+    icon: Layers,
     panelTitle: "What we do",
     description:
-      "We design, build, and ship production-grade software — from AI solutions to full product development. Senior engineers only, no offshoring.",
+      "We design, build, and ship production-grade software — from AI solutions to full product development.",
     viewAll: { label: "View all services", href: "/services" },
     rows: [
-      { label: "AI Solutions", href: "/services/ai-systems-automation" },
-      { label: "Product Development", href: "/services/enterprise-product-engineering" },
-      { label: "Web Development", href: "/services/cloud-native-web-platforms" },
-      { label: "Cloud & DevOps", href: "/services/intelligent-operations-automation" },
-      { label: "Technical Consulting", href: "/services/startup-to-scale-engineering" },
+      {
+        label: "AI Solutions",
+        href: "/services/ai-systems-automation",
+        icon: BrainCircuit,
+        description: "LLMs, agents and automation that fit your workflow",
+      },
+      {
+        label: "Product Development",
+        href: "/services/enterprise-product-engineering",
+        icon: Boxes,
+        description: "From first sketch to a product people rely on",
+      },
+      {
+        label: "Web Development",
+        href: "/services/cloud-native-web-platforms",
+        icon: Globe,
+        description: "Fast, scalable web platforms built cloud-native",
+      },
+      {
+        label: "Cloud & DevOps",
+        href: "/services/intelligent-operations-automation",
+        icon: Cloud,
+        description: "Pipelines, infrastructure and reliable operations",
+      },
+      {
+        label: "Technical Consulting",
+        href: "/services/startup-to-scale-engineering",
+        icon: Compass,
+        description: "Senior guidance from startup to scale",
+      },
     ],
   },
   {
     kind: "dropdown",
     label: "Products",
+    icon: Sparkles,
     panelTitle: "Products by AINCURU",
     description:
       "Proprietary software and AI workflow engines designed, engineered, and operated by AINCURU.",
     viewAll: { label: "View all products", href: "/products/fritado" },
     rows: [
-      { 
-        label: "Fritado", 
+      {
+        label: "Fritado",
         href: "/products/fritado",
+        icon: Workflow,
         badge: "AI Growth Engine",
         description: "AI-powered B2B pipeline workflow & growth platform",
       },
@@ -64,34 +121,36 @@ const NAV: NavItem[] = [
   {
     kind: "dropdown",
     label: "About",
+    icon: Building2,
     panelTitle: "About AINCURU",
     description:
       "Who we are, the work we've shipped, and how we keep partnering with teams long after launch.",
     viewAll: { label: "About us", href: "/company/about" },
     rows: [
-      { label: "Our Story", href: "/company/about" },
-      { label: "Industries", href: "/industries" },
-      { label: "Case Studies", href: "/company/case-studies" },
-      { label: "Testimonials", href: "/company/testimonials" },
-      { label: "Careers", href: "/company/careers" },
-      { label: "International Engagements", href: "/for-us-clients" },
-      { label: "Blog & Insights", href: "/company/blog" },
+      { label: "Our Story", href: "/company/about", icon: BookOpen, description: "How and why we started" },
+      { label: "Industries", href: "/industries", icon: Factory, description: "Sectors we build for" },
+      { label: "Case Studies", href: "/company/case-studies", icon: Trophy, description: "Real projects, real results" },
+      { label: "Testimonials", href: "/company/testimonials", icon: Quote, description: "What clients say about us" },
+      { label: "Careers", href: "/company/careers", icon: Briefcase, description: "Join the engineering team" },
+      { label: "International Engagements", href: "/for-us-clients", icon: Plane, description: "Working with clients abroad" },
+      { label: "Blog & Insights", href: "/company/blog", icon: Newspaper, description: "Notes from the team" },
     ],
   },
 ];
+
 export interface HeaderProps {
   theme?: "manuscript" | "dark" | "cinematic";
   heroLogo?: string;
   heroElementId?: string;
 }
 
-export const Header = ({ 
+export const Header = ({
   theme = "manuscript",
   heroLogo,
   heroElementId = "fritado-hero",
 }: HeaderProps) => {
-
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [hoverLabel, setHoverLabel] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [isPastHero, setIsPastHero] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -99,11 +158,14 @@ export const Header = ({
 
   const navigate = useNavigate();
   const location = useLocation();
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => {
       const scrollY = window.scrollY;
       setScrolled(scrollY > 24);
+
+
 
       if (heroLogo) {
         const heroEl = document.getElementById(heroElementId);
@@ -119,6 +181,20 @@ export const Header = ({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [heroLogo, heroElementId]);
+
+  // Esc closes the menu
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveDropdown(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // Close menu on route change
+  useEffect(() => {
+    setActiveDropdown(null);
+  }, [location.pathname]);
 
   const handleNavigation = (href: string) => {
     setActiveDropdown(null);
@@ -158,17 +234,36 @@ export const Header = ({
     | DropdownMenu
     | undefined;
 
-  // Determine actual theme states based on scroll and active state
   const isDarkTheme = theme === "dark" || (theme === "cinematic" && scrolled);
   const isTransparent = theme === "cinematic" && !scrolled && !active;
+
+  // No bar background: logo, menu pill and button float over the page
+  const glassSurface = "bg-transparent border-b border-transparent";
+  const glassShadow = "";
+  const capsuleSize = "h-[80px] md:h-[96px]";
+
+  // The centre menu keeps its own pill
+  const pillSurface = isTransparent
+    ? "bg-white/10 border-white/15"
+    : isDarkTheme
+      ? "bg-[rgba(255,255,255,0.06)] border-[rgba(255,255,255,0.12)]"
+      : "bg-[rgba(248,243,232,0.88)] border-[rgba(80,55,30,0.10)] shadow-[0_6px_18px_rgba(60,40,20,0.06)]";
+
+  const highlightLabel = hoverLabel ?? activeDropdown;
+
+  const isPathActive = (href: string) =>
+    location.pathname === href || (href !== "/" && location.pathname.startsWith(href));
 
   return (
     <>
       <header
-        className="fixed top-0 left-0 right-0 z-50 pointer-events-none md:top-[18px] md:left-[24px] md:right-[24px] lg:left-[48px] lg:right-[48px]"
+        className="absolute inset-x-0 top-0 z-50 pointer-events-none"
         onMouseLeave={scheduleClose}
       >
-        <nav className="relative mx-auto flex h-[72px] md:h-[64px] max-w-[1200px] items-center justify-between px-4 md:px-0">
+        <nav
+          aria-label="Primary"
+          className={`pointer-events-auto relative flex w-full items-center justify-between px-4 md:px-8 lg:px-12 transition-all duration-300 ease-out ${capsuleSize} ${glassSurface} ${glassShadow}`}
+        >
           {/* Logo */}
           <a
             href="/"
@@ -177,227 +272,287 @@ export const Header = ({
               handleNavigation("/");
             }}
             aria-label="AINCURU Home"
-            className="flex shrink-0 cursor-pointer items-center pointer-events-auto"
+            className="flex shrink-0 cursor-pointer items-center rounded-full pl-1 md:pl-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-manuscript-copper"
           >
             {heroLogo && !isPastHero ? (
               <img
                 src={heroLogo}
                 alt="AINCURU — Context Creates Intelligence"
-                className="w-[140px] md:w-[165px] h-auto object-contain transition-opacity duration-300"
+                className="h-[44px] md:h-[52px] w-auto max-w-none object-contain transition-opacity duration-300"
               />
             ) : (
-              <img
-                src="/images/aincuru-logo.png"
-                alt="AINCURU — Context Creates Intelligence"
-                className="w-[125px] md:w-[145px] object-contain transition-opacity duration-300"
-              />
+              <BrandLogo variant="header" />
             )}
           </a>
 
-          {/* Centered nav */}
-          <div 
-            className={`absolute left-1/2 hidden -translate-x-1/2 items-center gap-[4px] md:flex rounded-full pointer-events-auto transition-colors duration-300 ${
-              isTransparent
-                ? "bg-transparent border-transparent"
-                : isDarkTheme
-                  ? "bg-[rgba(8,8,8,0.78)] backdrop-blur-[18px] border border-[rgba(255,255,255,0.10)]"
-                  : "bg-[rgba(245,236,216,0.78)] backdrop-blur-[16px] border border-[rgba(80,55,30,0.12)]"
-            } p-[6px] px-[8px]`}
+          {/* Centered nav with sliding highlight */}
+          <div
+            className={`absolute left-1/2 hidden -translate-x-1/2 items-center gap-[2px] rounded-full border p-1.5 backdrop-blur-md md:flex ${pillSurface}`}
+            onMouseLeave={() => setHoverLabel(null)}
           >
             {NAV.map((item) => {
-              const isLinkActive = item.kind === "link" && 
-                (location.pathname === item.href || (item.href !== "/" && location.pathname.startsWith(item.href)));
-                
-              const isDropdownActive = item.kind === "dropdown" &&
-                (location.pathname === item.viewAll.href || location.pathname.startsWith(item.viewAll.href) || item.rows.some(r => location.pathname === r.href || location.pathname.startsWith(r.href)));
-                
-              const isActive = activeDropdown === item.label || isLinkActive || isDropdownActive;
+              const Icon = item.icon;
+              const isRouteActive =
+                item.kind === "link"
+                  ? isPathActive(item.href)
+                  : isPathActive(item.viewAll.href) || item.rows.some((r) => isPathActive(r.href));
+              const isOpen = activeDropdown === item.label;
+              const isActive = isOpen || isRouteActive;
+
               const textClass = isTransparent
                 ? "text-white/80 hover:text-white"
                 : isDarkTheme
                   ? "text-[#F4EBDD]/90 hover:text-manuscript-copper"
                   : "text-manuscript-ink hover:text-manuscript-copper";
-                  
-              const activeTextClass = isDarkTheme ? "text-manuscript-copper" : "text-manuscript-copper";
-              const hoverBgClass = isDarkTheme ? "hover:bg-[rgba(255,255,255,0.05)]" : "hover:bg-[rgba(80,55,30,0.02)]";
-              const activeBgClass = isDarkTheme ? "bg-[rgba(255,255,255,0.08)]" : "bg-[rgba(80,55,30,0.04)]";
+
+              const highlight =
+                highlightLabel === item.label ? (
+                  <motion.span
+                    layoutId="nav-highlight"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className={`absolute inset-0 rounded-full ${
+                      isTransparent
+                        ? "bg-white/10"
+                        : isDarkTheme
+                          ? "bg-[rgba(255,255,255,0.08)]"
+                          : "bg-[rgba(80,55,30,0.07)]"
+                    }`}
+                  />
+                ) : null;
+
+              // Small dot under the active item
+              const marker = (
+                <span
+                  className={`absolute -bottom-[3px] left-1/2 h-[5px] w-[5px] -translate-x-1/2 rounded-full bg-manuscript-copper transition-all duration-200 ${
+                    isActive ? "scale-100 opacity-100" : "scale-0 opacity-0"
+                  }`}
+                />
+              );
+
+              const common = `relative flex items-center gap-2 rounded-full px-[14px] py-[10px] font-manuscriptBody text-[14px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-manuscript-copper ${
+                isActive ? "text-manuscript-copper" : textClass
+              }`;
 
               if (item.kind === "dropdown") {
                 return (
                   <button
                     key={item.label}
-                    onMouseEnter={() => openDropdown(item.label)}
-                    onClick={() =>
-                      activeDropdown === item.label
-                        ? setActiveDropdown(null)
-                        : openDropdown(item.label)
-                    }
-                    className={`relative flex items-center gap-1 rounded-full px-[14px] py-[10px] font-manuscriptBody text-[14px] font-medium transition-colors duration-150 ${
-                      isActive ? activeTextClass : textClass
-                    } ${activeDropdown === item.label ? activeBgClass : hoverBgClass}`}
+                    aria-haspopup="true"
+                    aria-expanded={isOpen}
+                    onMouseEnter={() => {
+                      setHoverLabel(item.label);
+                      openDropdown(item.label);
+                    }}
+                    onFocus={() => openDropdown(item.label)}
+                    onClick={() => (isOpen ? setActiveDropdown(null) : openDropdown(item.label))}
+                    className={common}
                   >
-                    {item.label}
-                    <ChevronDown
-                      size={14}
-                      className={`mt-0.5 opacity-60 transition-transform duration-200 ${
-                        activeDropdown === item.label ? "rotate-180 opacity-100" : ""
-                      }`}
-                    />
-                    {/* Active underline indicator */}
-                    <span
-                      className={`absolute -bottom-[2px] left-4 right-4 h-px rounded-full bg-manuscript-copper transition-opacity duration-200 ${
-                        isActive ? "opacity-100" : "opacity-0"
-                      }`}
-                    />
+                    {highlight}
+                    <span className="relative z-10 flex items-center gap-2">
+                      <Icon size={16} strokeWidth={1.8} className="opacity-80" />
+                      {item.label}
+                      <ChevronDown
+                        size={14}
+                        className={`opacity-60 transition-transform duration-200 ${
+                          isOpen ? "rotate-180 opacity-100" : ""
+                        }`}
+                      />
+                    </span>
+                    {marker}
                   </button>
                 );
-              } else {
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onMouseEnter={scheduleClose}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavigation(item.href);
-                    }}
-                    className={`relative px-[14px] py-[10px] rounded-full font-manuscriptBody text-[14px] font-medium transition-colors duration-150 ${
-                      isActive ? activeTextClass : textClass
-                    } ${hoverBgClass}`}
-                  >
-                    {item.label}
-                    <span
-                      className={`absolute -bottom-[2px] left-4 right-4 h-px rounded-full bg-manuscript-copper transition-opacity duration-200 ${
-                        isActive ? "opacity-100" : "opacity-0"
-                      }`}
-                    />
-                  </a>
-                );
               }
+
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onMouseEnter={() => {
+                    setHoverLabel(item.label);
+                    scheduleClose();
+                  }}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigation(item.href);
+                  }}
+                  className={common}
+                >
+                  {highlight}
+                  <span className="relative z-10 flex items-center gap-2">
+                    <Icon size={16} strokeWidth={1.8} className="opacity-80" />
+                    {item.label}
+                  </span>
+                  {marker}
+                </a>
+              );
             })}
+
           </div>
 
           {/* CTA */}
-          <div className="ml-auto flex shrink-0 items-center pointer-events-auto">
+          <div className="ml-auto flex shrink-0 items-center">
             <a
               href="/contact"
               onClick={(e) => {
                 e.preventDefault();
                 handleNavigation("/contact");
               }}
-              className={`inline-flex items-center justify-center rounded-full px-[18px] h-[36px] md:px-[24px] md:h-[44px] font-bold text-[11px] md:text-[13px] tracking-wide transition-colors ${
-                isDarkTheme || isTransparent 
-                  ? "bg-manuscript-copper text-[#F4EBDD] hover:bg-manuscript-copperDeep" 
-                  : "bg-manuscript-copper text-white hover:bg-manuscript-copperDeep"
-              }`}
+              className="group relative inline-flex h-[36px] items-center justify-center gap-2 overflow-hidden rounded-full bg-manuscript-copper px-[16px] text-[12px] font-semibold tracking-wide text-white shadow-[0_8px_20px_rgba(160,70,30,0.30)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-manuscript-copperDeep hover:shadow-[0_12px_26px_rgba(160,70,30,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-manuscript-copper focus-visible:ring-offset-2 md:h-[44px] md:px-[22px] md:text-[13px]"
             >
-              CONTACT &rarr;
+              <MessageCircle size={16} strokeWidth={2} className="hidden md:block" />
+              <span>Let&rsquo;s talk</span>
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20 transition-transform duration-200 group-hover:rotate-45">
+                <ArrowUpRight size={13} strokeWidth={2.4} />
+              </span>
             </a>
           </div>
+
         </nav>
 
-        {/* Dropdown panel */}
+        {/* Mega menu */}
         <AnimatePresence>
           {active && (
             <motion.div
-              initial={{ opacity: 0, y: -8, x: "-50%", scale: 0.98 }}
+              initial={{ opacity: 0, y: reduceMotion ? 0 : -10, x: "-50%", scale: reduceMotion ? 1 : 0.98 }}
               animate={{ opacity: 1, y: 0, x: "-50%", scale: 1 }}
-              exit={{ opacity: 0, y: -4, x: "-50%", scale: 0.98 }}
-              transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-              style={{
-                width: "clamp(720px, 65vw, 1000px)",
-                maxWidth: "calc(100vw - 32px)"
-              }}
-              className={`absolute left-1/2 top-[calc(100%+16px)] hidden rounded-2xl shadow-[0_24px_48px_rgba(0,0,0,0.12)] md:block pointer-events-auto border overflow-hidden ${
+              exit={{ opacity: 0, y: reduceMotion ? 0 : -4, x: "-50%", scale: reduceMotion ? 1 : 0.98 }}
+              transition={{ duration: reduceMotion ? 0 : 0.2, ease: [0.4, 0, 0.2, 1] }}
+              style={{ width: "clamp(720px, 68vw, 1020px)", maxWidth: "calc(100vw - 32px)" }}
+              className={`pointer-events-auto absolute left-1/2 top-[calc(100%+6px)] hidden overflow-hidden rounded-3xl border shadow-[0_28px_60px_rgba(0,0,0,0.16)] md:block ${
                 isDarkTheme
-                  ? "bg-[rgba(16,16,16,0.95)] backdrop-blur-2xl border-[rgba(255,255,255,0.08)]"
-                  : "bg-[rgba(248,243,232,0.98)] backdrop-blur-2xl border-[rgba(80,55,30,0.15)]"
+                  ? "border-[rgba(255,255,255,0.08)] bg-[rgba(16,16,16,0.96)] backdrop-blur-2xl"
+                  : "border-[rgba(80,55,30,0.15)] bg-[rgba(248,243,232,0.98)] backdrop-blur-2xl"
               }`}
               onMouseEnter={() => {
                 if (closeTimer.current) clearTimeout(closeTimer.current);
               }}
               onMouseLeave={scheduleClose}
             >
-              <div className="grid grid-cols-12 items-center gap-x-6 lg:gap-x-10 p-6 lg:p-10">
-                {/* Left — title + description + view all */}
-                <div className="col-span-12 flex flex-col md:col-span-5 lg:col-span-4">
-                  <p className={`chapter-eyebrow ${isDarkTheme ? 'text-manuscript-copper' : ''}`}>Section</p>
-                  <h3 className={`mt-2 font-manuscript text-[22px] lg:text-[26px] font-semibold leading-tight tracking-tight ${
-                    isDarkTheme ? 'text-[#F4EBDD]' : 'text-manuscript-ink'
-                  }`}>
-                    {active.panelTitle}
-                  </h3>
-                  <p className={`mt-3 max-w-sm font-manuscriptBody text-[13px] lg:text-[14px] leading-relaxed ${
-                    isDarkTheme ? 'text-[#F4EBDD]/70' : 'text-manuscript-inkMuted'
-                  }`}>
-                    {active.description}
-                  </p>
-                  <a
-                    href={active.viewAll.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavigation(active.viewAll.href);
-                    }}
-                    className={`mt-5 lg:mt-6 inline-flex w-fit items-center rounded-full border px-4 py-2 lg:px-5 lg:py-2.5 font-manuscriptBody text-[12px] lg:text-[13px] font-semibold transition-colors duration-200 ${
-                      isDarkTheme
-                        ? 'border-[rgba(255,255,255,0.2)] text-[#F4EBDD] hover:bg-white hover:text-black'
-                        : 'border-manuscript-gold text-manuscript-goldDeep hover:bg-manuscript-gold hover:text-manuscript-parchmentLight'
-                    }`}
-                  >
-                    {active.viewAll.label}
-                  </a>
-                </div>
-
-                {/* Right — compact two-column rows */}
-                <div className={`col-span-12 mt-6 grid grid-cols-1 gap-x-4 gap-y-2 lg:grid-cols-2 md:col-span-7 lg:col-span-8 md:mt-0 border-t md:border-t-0 md:border-l pt-6 md:pt-0 pl-0 md:pl-6 lg:pl-10 ${
-                  isDarkTheme ? 'border-[rgba(255,255,255,0.1)]' : 'border-[rgba(80,55,30,0.1)]'
-                }`}>
-                  {active.rows.map((row, idx) => (
-                    <a
-                      key={row.href + idx}
-                      href={row.href}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavigation(row.href);
-                      }}
-                      className={`group flex w-full items-center justify-between gap-3 rounded-xl border border-transparent px-3 py-2.5 lg:px-4 lg:py-3 text-left transition-colors ${
-                        isDarkTheme
-                          ? 'hover:bg-[rgba(255,255,255,0.04)]'
-                          : 'hover:bg-white/50'
+              <div className="grid grid-cols-12">
+                {/* Left — featured panel */}
+                <div
+                  className={`relative col-span-5 flex flex-col justify-between overflow-hidden p-7 lg:col-span-4 lg:p-8 ${
+                    isDarkTheme ? "bg-[rgba(255,255,255,0.03)]" : "bg-[rgba(80,55,30,0.05)]"
+                  }`}
+                >
+                  {/* soft glow */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-manuscript-copper/15 blur-3xl"
+                  />
+                  <div className="relative">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-manuscript-copper text-white shadow-[0_10px_24px_rgba(160,70,30,0.35)]">
+                      <active.icon size={22} strokeWidth={1.8} />
+                    </span>
+                    <h3
+                      className={`mt-5 font-manuscript text-[22px] font-semibold leading-tight tracking-tight lg:text-[26px] ${
+                        isDarkTheme ? "text-[#F4EBDD]" : "text-manuscript-ink"
                       }`}
                     >
-                      <div className="flex flex-col">
-                        <div className="flex items-center gap-2">
-                          <span className={`font-manuscriptBody text-[14px] lg:text-[15px] font-semibold leading-snug transition-colors ${
+                      {active.panelTitle}
+                    </h3>
+                    <p
+                      className={`mt-3 max-w-xs font-manuscriptBody text-[13px] leading-relaxed lg:text-[14px] ${
+                        isDarkTheme ? "text-[#F4EBDD]/70" : "text-manuscript-inkMuted"
+                      }`}
+                    >
+                      {active.description}
+                    </p>
+                  </div>
+
+                  <div className="relative mt-8">
+                    <a
+                      href={active.viewAll.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigation(active.viewAll.href);
+                      }}
+                      className={`group inline-flex w-fit items-center gap-2 rounded-full border px-4 py-2 font-manuscriptBody text-[13px] font-semibold transition-colors duration-200 lg:px-5 lg:py-2.5 ${
+                        isDarkTheme
+                          ? "border-[rgba(255,255,255,0.2)] text-[#F4EBDD] hover:bg-white hover:text-black"
+                          : "border-manuscript-gold text-manuscript-goldDeep hover:bg-manuscript-gold hover:text-manuscript-parchmentLight"
+                      }`}
+                    >
+                      {active.viewAll.label}
+                      <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-1" />
+                    </a>
+                    <p
+                      className={`mt-5 flex items-center gap-2 font-manuscriptBody text-[12px] ${
+                        isDarkTheme ? "text-[#F4EBDD]/55" : "text-manuscript-inkMuted"
+                      }`}
+                    >
+                      <ShieldCheck size={14} className="text-manuscript-copper" />
+                      Senior engineers only, no offshoring
+                    </p>
+                  </div>
+                </div>
+
+                {/* Right — icon rows */}
+                <div className="col-span-7 grid grid-cols-1 content-center gap-1.5 p-4 lg:col-span-8 lg:grid-cols-2 lg:p-6">
+                  {active.rows.map((row, idx) => {
+                    const RowIcon = row.icon;
+                    return (
+                      <motion.a
+                        key={row.href + idx}
+                        href={row.href}
+                        initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.22, delay: reduceMotion ? 0 : 0.04 * idx }}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleNavigation(row.href);
+                        }}
+                        className={`group flex w-full items-center gap-3.5 rounded-2xl border border-transparent p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-manuscript-copper ${
+                          isDarkTheme ? "hover:bg-[rgba(255,255,255,0.05)]" : "hover:bg-white/60"
+                        }`}
+                      >
+                        <span
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-all duration-200 group-hover:border-manuscript-copper group-hover:bg-manuscript-copper group-hover:text-white ${
                             isDarkTheme
-                              ? 'text-[#F4EBDD]/90 group-hover:text-manuscript-copper'
-                              : 'text-manuscript-ink group-hover:text-manuscript-rustDeep'
-                          }`}>
-                            {row.label}
+                              ? "border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.04)] text-manuscript-copper"
+                              : "border-[rgba(80,55,30,0.12)] bg-manuscript-parchmentLight text-manuscript-copper"
+                          }`}
+                        >
+                          <RowIcon size={18} strokeWidth={1.8} />
+                        </span>
+
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <span className="flex items-center gap-2">
+                            <span
+                              className={`font-manuscriptBody text-[14px] font-semibold leading-snug transition-colors lg:text-[15px] ${
+                                isDarkTheme
+                                  ? "text-[#F4EBDD]/90 group-hover:text-manuscript-copper"
+                                  : "text-manuscript-ink group-hover:text-manuscript-rustDeep"
+                              }`}
+                            >
+                              {row.label}
+                            </span>
+                            {row.badge && (
+                              <span className="whitespace-nowrap rounded-full border border-manuscript-copper/20 bg-manuscript-copper/10 px-2 py-0.5 font-manuscriptBody text-[10px] font-semibold text-manuscript-copper">
+                                {row.badge}
+                              </span>
+                            )}
                           </span>
-                          {row.badge && (
-                            <span className="font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-manuscript-copper/10 text-manuscript-copper font-bold border border-manuscript-copper/20 whitespace-nowrap">
-                              {row.badge}
+                          {row.description && (
+                            <span
+                              className={`mt-0.5 text-[12px] leading-snug ${
+                                isDarkTheme ? "text-[#F4EBDD]/60" : "text-manuscript-inkMuted"
+                              }`}
+                            >
+                              {row.description}
                             </span>
                           )}
-                        </div>
-                        {row.description && (
-                          <span className={`text-[12px] leading-tight mt-0.5 ${
-                            isDarkTheme ? 'text-[#F4EBDD]/60' : 'text-manuscript-inkMuted'
-                          }`}>
-                            {row.description}
-                          </span>
-                        )}
-                      </div>
-                      <span className={`flex h-6 w-6 lg:h-7 lg:w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
-                        isDarkTheme
-                          ? 'border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.02)] text-[#F4EBDD]/50 group-hover:border-manuscript-copper group-hover:bg-manuscript-copper group-hover:text-black'
-                          : 'border-manuscriptAlpha-ink-20 bg-manuscript-parchmentLight text-manuscript-inkMuted group-hover:border-manuscript-gold group-hover:bg-manuscript-gold group-hover:text-manuscript-parchmentLight'
-                      }`}>
-                        <ChevronRight size={14} className="lg:w-[15px] lg:h-[15px]" />
-                      </span>
-                    </a>
-                  ))}
+                        </span>
+
+                        <ArrowUpRight
+                          size={16}
+                          className={`shrink-0 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 ${
+                            isDarkTheme ? "text-[#F4EBDD]/70" : "text-manuscript-copper"
+                          }`}
+                        />
+                      </motion.a>
+                    );
+                  })}
                 </div>
               </div>
             </motion.div>
