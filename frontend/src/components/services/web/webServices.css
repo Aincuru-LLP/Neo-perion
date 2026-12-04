@@ -1,0 +1,120 @@
+/* Clip the hub horizontally without making the body the sticky scroll container. */
+body:has(.ws-group-nav) { overflow-x: clip; }
+.ws-group-nav {
+  @apply sticky z-30 flex items-center gap-1 border-y border-manuscriptAlpha-ink-20 bg-manuscript-parchment py-2;
+  top: 72px;
+}
+.ws-group-nav a {
+  @apply inline-flex min-h-11 items-center justify-center rounded-full px-2 text-sm font-bold text-manuscript-inkMuted sm:px-5;
+}
+.ws-group-nav a[aria-current] { @apply bg-manuscript-ink text-manuscript-parchmentLight; }
+.ws-group-section { padding-top: 2rem; scroll-margin-top: 134px; }
+.ws-group-section + .ws-group-section { margin-top: 1.25rem; }
+@media (prefers-reduced-motion: reduce) {
+  /* Override in-flight Motion styles immediately when the OS preference changes. */
+  .ws-group-section li { opacity: 1 !important; transform: none !important; }
+}
+.ws-group-card {
+  @apply relative block h-full rounded-2xl border border-manuscriptAlpha-ink-20 bg-manuscript-parchmentLight p-6;
+}
+.ws-group-card:focus-visible, .ws-group-nav a:focus-visible {
+  outline: 2px solid theme('colors.manuscript.walnut');
+  outline-offset: 2px;
+}
+@screen md {
+  .ws-group-nav { top: 0; }
+  .ws-group-section { scroll-margin-top: 62px; }
+  header.fixed ~ main .ws-group-nav { top: 82px; }
+  header.fixed ~ main .ws-group-section { scroll-margin-top: 144px; }
+}
+@media (hover: hover) {
+  .ws-group-card:hover { border-color: theme('colors.manuscript.copper'); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ws-group-card:hover {
+    border-color: transparent;
+    background:
+      linear-gradient(theme('colors.manuscript.parchmentLight'), theme('colors.manuscript.parchmentLight')) padding-box,
+      radial-gradient(110px circle at var(--spot-x, 50%) var(--spot-y, 0%), theme('colors.manuscript.rust'), theme('colors.manuscript.goldWarm') 50%, theme('colors.manuscriptAlpha.ink-20') 100%) border-box;
+  }
+}
+
+.ws-process-rail {
+  @apply absolute bg-manuscriptAlpha-ink-20;
+  top: 1.25rem;
+  left: 1.25rem;
+  width: 2px;
+  height: 100%;
+}
+.ws-process-fill {
+  @apply block size-full bg-manuscript-copper;
+  transform: scaleY(var(--fill, 1));
+  transform-origin: top left;
+}
+@screen md {
+  .ws-process-rail { width: 100%; height: 2px; }
+  .ws-process-fill { transform: scaleX(var(--fill, 1)); }
+}
+
+.ws-emblem {
+  @apply relative isolate grid place-items-center overflow-hidden rounded-3xl bg-manuscript-parchmentWarm;
+  min-height: clamp(13rem, 32vw, 26rem);
+  background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,.65), transparent 65%);
+}
+
+.ws-emblem-face {
+  @apply rounded-3xl border border-manuscriptAlpha-ink-20;
+  width: clamp(7rem, 15vw, 12rem);
+  aspect-ratio: 1;
+}
+
+.ws-canvas { position: absolute; inset: 0; }
+.ws-static-stack { display: grid; gap: .3rem; transform: skewY(-5deg); }
+.ws-static-stack span {
+  @apply rounded-lg border border-manuscriptAlpha-ink-20 bg-manuscript-parchmentLight px-6 py-1 text-sm font-bold text-manuscript-walnut;
+  width: 9rem;
+  box-shadow: 4px 4px 0 theme('colors.manuscript.parchmentDeep');
+}
+.ws-emblem-face {
+  @apply relative z-10 grid place-items-center bg-manuscript-parchmentLight text-manuscript-copper;
+  box-shadow: 0 16px 30px rgba(63,40,21,.12);
+}
+
+.ws-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 2.8rem);
+  gap: .45rem;
+  padding: 1rem;
+  width: max-content;
+}
+
+.ws-tile {
+  @apply flex flex-col justify-center gap-1 rounded-md border border-manuscriptAlpha-ink-20 bg-manuscript-parchment;
+  height: 2rem;
+  padding: .4rem;
+}
+
+.ws-tile i { @apply rounded-full bg-manuscript-copper; width: 75%; height: 2px; }
+.ws-tile i:last-child { width: 45%; opacity: .55; }
+.ws-tiles-before, .ws-tiles-drift { filter: grayscale(1); opacity: .65; }
+
+.ws-aurora {
+  @apply relative isolate overflow-hidden rounded-2xl bg-manuscript-parchmentWarm;
+}
+
+.ws-aurora::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -55%;
+  background:
+    radial-gradient(ellipse at 30% 45%, rgba(193,122,85,.5), transparent 40%),
+    radial-gradient(ellipse at 65% 55%, rgba(173,146,78,.45), transparent 32%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ws-aurora::before { animation: ws-aurora-shift 18s ease-in-out infinite alternate; }
+  @keyframes ws-aurora-shift {
+    from { transform: translateX(-6%) rotate(-5deg); }
+    to { transform: translateX(6%) rotate(5deg); }
+  }
+}

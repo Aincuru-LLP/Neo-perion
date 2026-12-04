@@ -7,6 +7,9 @@ import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
 import AboutPage from "./pages/AboutPage";
 import ServicesPage from "./pages/ServicesPage";
+import { CloudWebPlatformPage, WebServicesLayout } from "./pages/services/CloudWebPlatformPage";
+import { WebServiceCategoryPage } from "./pages/services/WebServiceCategoryPage";
+import { webServicesPath } from "./data/servicesData";
 import BlogPage from "./pages/BlogPage";
 import BlogPost from "./pages/BlogPost";
 import CaseStudies from "./pages/CaseStudies";
@@ -70,6 +73,10 @@ const App = () => (
               <Route path="/company/about" element={<AboutPage />} />
               <Route path="/company/founder-letter" element={<FounderLetter />} />
               <Route path="/services" element={<ServicesPage />} />
+              <Route path={webServicesPath} element={<WebServicesLayout />}>
+                <Route index element={<CloudWebPlatformPage />} />
+                <Route path=":slug" element={<WebServiceCategoryPage />} />
+              </Route>
               <Route path="/services/:slug" element={<ServicePageTemplate />} />
               <Route path="/industries" element={<IndustriesPage />} />
               <Route path="/industries/:slug" element={<IndustryPageRouter />} />
