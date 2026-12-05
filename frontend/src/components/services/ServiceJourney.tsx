@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import type { ServiceData } from "@/data/servicesData";
 import { getIcon } from "./serviceIcons";
+import { ProductDeliveryTimeline } from "./ProductDeliveryTimeline";
 
 const STEP_IMAGES: Record<string, string> = {
   'Discover':       '/images/database-storage.png',
@@ -24,6 +25,9 @@ const COLORFUL = new Set<string>([]);
 
 export function ServiceJourney({ service, theme = "dark" }: { service: ServiceData; theme?: "dark" | "manuscript" }) {
   if (!service.journey || service.journey.length === 0) return null;
+  if (theme === "manuscript" && service.slug === "enterprise-product-engineering") {
+    return <ProductDeliveryTimeline steps={service.journey} />;
+  }
 
   return (
     <section className={`py-24 ${theme === "manuscript" ? "bg-manuscript-parchment" : "bg-manuscript-parchmentDark"}`}>
