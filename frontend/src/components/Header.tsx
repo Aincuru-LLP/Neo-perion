@@ -76,13 +76,13 @@ const NAV: NavItem[] = [
       },
       {
         label: "Product Development",
-        href: "/services/enterprise-product-engineering",
+        href: "/services/product-development",
         icon: Boxes,
         description: "From first sketch to a product people rely on",
       },
       {
         label: "Web Development",
-        href: "/services/cloud-native-web-platforms",
+        href: "/services/web-development",
         icon: Globe,
         description: "Fast, scalable web platforms built cloud-native",
       },

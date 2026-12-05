@@ -5,7 +5,6 @@ import { ServicePage } from '@/components/services/index';
 import { AiSystemsPage } from '@/pages/services/AiSystemsPage';
 import { DeepAiEngineeringPage } from '@/pages/services/DeepAiEngineeringPage';
 import { EnterpriseProductPage } from '@/pages/services/EnterpriseProductPage';
-import { CloudWebPlatformPage } from '@/pages/services/CloudWebPlatformPage';
 import { MobileProductPage } from '@/pages/services/MobileProductPage';
 import { IntelligentOpsPage } from '@/pages/services/IntelligentOpsPage';
 import { StartupScalePage } from '@/pages/services/StartupScalePage';
@@ -41,8 +40,7 @@ export const ServicePageTemplate: React.FC = () => {
       // The 5 "What we do" services share one KnackForge-style layout.
       case 'ai-systems-automation':
         return <AiSystemsPage service={service} />;
-      case 'enterprise-product-engineering':
-      case 'cloud-native-web-platforms':
+      case 'product-development':
       case 'intelligent-operations-automation':
       case 'startup-to-scale-engineering':
         return <ServicePage service={service} />;

@@ -58,8 +58,8 @@ const COLUMNS: Column[] = [
       { label: "Fritado (AI Pipeline)", to: "/products/fritado" },
       { label: "AI & LLMs", to: "/services/ai-systems-automation" },
       { label: "Automation", to: "/services/intelligent-operations-automation" },
-      { label: "Product Engineering", to: "/services/enterprise-product-engineering" },
-      { label: "Web Platforms", to: "/services/cloud-native-web-platforms" },
+      { label: "Product Engineering", to: "/services/product-development" },
+      { label: "Web Platforms", to: "/services/web-development" },
     ],
   },
   {

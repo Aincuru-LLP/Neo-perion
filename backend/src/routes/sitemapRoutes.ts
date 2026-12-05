@@ -76,8 +76,8 @@ router.get('/', async (req, res) => {
     const services = [
       'ai-systems-automation',
       'deep-ai-engineering',
-      'enterprise-product-engineering',
-      'cloud-native-web-platforms',
+      'product-development',
+      'web-development',
       'mobile-product-engineering',
       'intelligent-operations-automation',
       'startup-to-scale-engineering'

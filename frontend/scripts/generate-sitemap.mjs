@@ -34,8 +34,8 @@ const staticRoutes = [
 const dynamicServices = [
   'ai-systems-automation',
   'deep-ai-engineering',
-  'enterprise-product-engineering',
-  'cloud-native-web-platforms',
+  'product-development',
+  'web-development',
   'mobile-product-engineering',
   'intelligent-operations-automation',
   'startup-to-scale-engineering'

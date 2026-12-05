@@ -48,7 +48,7 @@ const services = [
     bg: "/images/2rQVx.jpg",
   },
   {
-    num: "02", title: "Enterprise Product Engineering", slug: "enterprise-product-engineering",
+    num: "02", title: "Enterprise Product Engineering", slug: "product-development",
     tagline: "SaaS · APIs · Architecture",
     desc: "From zero to production-ready SaaS in weeks, not months. We architect multi-tenant platforms, build clean REST and GraphQL APIs, and engineer the data models that hold up at scale. Our teams own the full product lifecycle — discovery, architecture, development, and launch — so you get a product that your users love, your investors trust, and your engineers can actually maintain and evolve over time.",
     tech: ["React", "Node.js", "PostgreSQL"],
@@ -56,7 +56,7 @@ const services = [
     bg: "/images/produc_hero.jpg",
   },
   {
-    num: "03", title: "Web Applications", slug: "cloud-native-web-platforms",
+    num: "03", title: "Web Applications", slug: "web-development",
     tagline: "React · Next.js · Performance",
     desc: "We craft fast, accessible, and conversion-optimised web applications that score at the top of Core Web Vitals. Whether you need a customer-facing portal, an enterprise dashboard, or a content-heavy marketing platform, we engineer pixel-perfect React frontends backed by robust APIs. Every site we ship is optimised for SEO, built for global edge delivery, and designed to grow traffic and convert visitors into loyal customers.",
     tech: ["React", "Next.js", "TypeScript"],

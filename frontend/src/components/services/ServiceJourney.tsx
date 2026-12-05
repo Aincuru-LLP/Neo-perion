@@ -17,7 +17,7 @@ const STEP_IMAGES: Record<string, string> = {
   // startup-to-scale
   'Audit':    '/images/checklist.png',
   'Assess':   '/images/monitoring-system.png',
-  'Roadmap':  '/images/pipeline.png',
+  'Roadmap':  '/images/pipeline.png' ,
   'Execute':  '/images/board.png',
 };
 
