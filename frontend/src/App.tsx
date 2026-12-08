@@ -86,17 +86,14 @@ const App = () => (
               <Route path="/company/about" element={<AboutPage />} />
               <Route path="/company/founder-letter" element={<FounderLetter />} />
               <Route path="/services" element={<ServicesPage />} />
-<<<<<<< HEAD
               <Route path="/services/ai-automation" element={<AIAutomationHubPage />} />
               <Route path="/services/ai-automation/:categorySlug" element={<AIAutomationCategoryPage />} />
-=======
               <Route path={previousWebServicesPath + "/*"} element={<LegacyServiceRedirect from={previousWebServicesPath} to={webServicesPath} />} />
               <Route path="/services/enterprise-product-engineering/*" element={<LegacyServiceRedirect from="/services/enterprise-product-engineering" to={productAreaPath} />} />
               <Route path={webServicesPath} element={<WebServicesLayout />}>
                 <Route index element={<CloudWebPlatformPage />} />
                 <Route path=":slug" element={<WebServiceCategoryPage />} />
               </Route>
->>>>>>> origin/staging
               <Route path="/services/:slug" element={<ServicePageTemplate />} />
               <Route path={productAreaPath} element={
                 <Suspense fallback={<main aria-busy="true" className="min-h-screen bg-manuscript-parchment" />}>

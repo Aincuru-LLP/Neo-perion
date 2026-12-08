@@ -41,15 +41,11 @@ export const ServicePageTemplate: React.FC = () => {
       // The 5 "What we do" services share one KnackForge-style layout.
       case 'ai-systems-automation':
         return <AiSystemsPage service={service} />;
-<<<<<<< HEAD
       case 'intelligent-operations-automation':
         return <CloudDevOpsPage service={service} />;
       case 'enterprise-product-engineering':
       case 'cloud-native-web-platforms':
-=======
       case 'product-development':
-      case 'intelligent-operations-automation':
->>>>>>> origin/staging
       case 'startup-to-scale-engineering':
         return <ServicePage service={service} />;
       // Out-of-scope services keep their existing bespoke pages.
