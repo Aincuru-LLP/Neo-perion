@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { CheckCircle2 } from "lucide-react";
 import type { ServiceData } from "@/data/servicesData";
 import { getIcon } from "./serviceIcons";
+import { ProductDeliveryTimeline } from "./ProductDeliveryTimeline";
 
 const STEP_IMAGES: Record<string, string> = {
   'Discover':       '/images/database-storage.png',
@@ -17,7 +18,7 @@ const STEP_IMAGES: Record<string, string> = {
   // startup-to-scale
   'Audit':    '/images/checklist.png',
   'Assess':   '/images/monitoring-system.png',
-  'Roadmap':  '/images/pipeline.png',
+  'Roadmap':  '/images/pipeline.png' ,
   'Execute':  '/images/board.png',
 };
 
@@ -55,6 +56,9 @@ export function ServiceJourney({ service, theme = "dark", growthTree = false }: 
   const { scrollYProgress } = useScroll({ target: stepsRef, offset: ['start 80%', 'end 25%'] });
   const trunkScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
   if (!service.journey || service.journey.length === 0) return null;
+  if (theme === "manuscript" && service.slug === "enterprise-product-engineering") {
+    return <ProductDeliveryTimeline steps={service.journey} />;
+  }
 
   return (
     <section className={`py-24 ${theme === "manuscript" ? "bg-manuscript-parchment" : "bg-manuscript-parchmentDark"}`}>

@@ -54,13 +54,14 @@ export function ServiceVideoHero({
   }, [reducedMotion, manualPlay, service.heroVideo]);
 
   const useImage = Boolean(service.heroImage);
+  const blendEdge = theme === "manuscript" && service.slug === "enterprise-product-engineering";
   const useNeural = !useImage && service.heroVisual === "neural";
   const showVideo = !useImage && !useNeural && Boolean(service.heroVideo) && (!reducedMotion || manualPlay);
 
   return (
     <section
       ref={sectionRef}
-      className={`relative flex items-center overflow-hidden border-b ${
+      className={`relative flex items-center overflow-hidden ${blendEdge ? "" : "border-b"} ${
         theme === "manuscript" 
           ? "border-manuscript-walnut/15 bg-manuscript-parchment" 
           : "border-manuscriptAlpha-ink-15 bg-[#0A0A0B]"
@@ -129,6 +130,9 @@ export function ServiceVideoHero({
       />
 
       {/* Content */}
+      {blendEdge && (
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[clamp(7rem,22vh,15rem)] bg-gradient-to-b from-transparent via-manuscript-parchment/50 to-manuscript-parchment" />
+      )}
       <div className="container relative z-20 mx-auto max-w-[1200px] px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className={`mb-4 text-[12px] font-bold uppercase tracking-[0.25em] ${theme === "manuscript" ? "text-manuscript-copper" : "text-brand"}`}>

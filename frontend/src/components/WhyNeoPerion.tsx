@@ -19,7 +19,7 @@ const PRINCIPLES: Principle[] = [
     title: "Context before technology.",
     description: "We understand the business, people, workflows, data and constraints before deciding what to build. Technology is just the tool. If you don't understand the domain deeply, you build toys instead of production systems.",
     supporting: "Context",
-    image: "/images/3d_principle_context.png",
+    image: "/images/3d_principle_context.jpg",
   },
   {
     id: "product",
@@ -27,7 +27,7 @@ const PRINCIPLES: Principle[] = [
     title: "From idea to working product.",
     description: "We take ideas from discovery and architecture through engineering, design, AI, deployment and beyond. Complete ownership. We don't just hand off code; we launch businesses.",
     supporting: "Product",
-    image: "/images/3d_principle_product.png",
+    image: "/images/3d_principle_product.jpg",
   },
   {
     id: "judgement",
@@ -35,7 +35,7 @@ const PRINCIPLES: Principle[] = [
     title: "AI when it earns its place.",
     description: "We use AI where it improves the outcome — and don't force it where it doesn't. Restraint is as important as capability. Predictability matters in production.",
     supporting: "Judgement",
-    image: "/images/3d_principle_judgement.png",
+    image: "/images/3d_principle_judgement.jpg",
   },
   {
     id: "people",
@@ -43,7 +43,7 @@ const PRINCIPLES: Principle[] = [
     title: "Close to the builders.",
     description: "The people building the system stay close to the problem and the decisions. No middle layers. No silos. We communicate directly to move fast.",
     supporting: "People",
-    image: "/images/3d_principle_people.png",
+    image: "/images/3d_principle_people.jpg",
   },
   {
     id: "continuity",
@@ -51,7 +51,7 @@ const PRINCIPLES: Principle[] = [
     title: "Shipping isn't the end.",
     description: "Real products evolve. We stay to learn, improve and scale with you long after the initial launch. We instrument, we observe, and we iterate.",
     supporting: "Continuity",
-    image: "/images/3d_principle_continuity.png",
+    image: "/images/3d_principle_continuity.jpg",
   },
 ];
 

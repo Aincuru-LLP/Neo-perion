@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import type { ServiceData } from "@/data/servicesData";
 import { getIcon } from "./serviceIcons";
+import { ProductCapabilities } from "./ProductCapabilities";
 
 const SOLUTION_IMAGES: Record<string, string> = {
   // AI Systems
@@ -8,9 +9,9 @@ const SOLUTION_IMAGES: Record<string, string> = {
   'AI Agents':          '/images/bot.png',
   'AI Automation':      '/images/organization.png',
   // Enterprise Product Engineering
-  'MVP Development':    '/images/settings.png',
-  'SaaS Platforms':     '/images/product-development%20(1).png',
-  'Product Engineering':'/images/product-development.png',
+  'MVP Development':    '/images/mvp-launch.svg',
+  'SaaS Platforms':     '/images/saas-layers.svg',
+  'Product Engineering':'/images/engineering-module.svg',
   // Intelligent Ops / Cloud
   'Cloud Infrastructure':    '/images/cloud-computing.png',
   'CI/CD & Automation':      '/images/pipeline.png',
@@ -27,6 +28,9 @@ const SOLUTION_IMAGES: Record<string, string> = {
 
 export function ServiceSolutionCards({ service, theme = "dark" }: { service: ServiceData; theme?: "dark" | "manuscript" }) {
   if (!service.solutions || service.solutions.length === 0) return null;
+  if (theme === "manuscript" && service.slug === "enterprise-product-engineering") {
+    return <ProductCapabilities solutions={service.solutions} icons={SOLUTION_IMAGES} />;
+  }
 
   return (
     <section className={`relative overflow-hidden py-24 ${theme === "manuscript" ? "bg-manuscript-parchment" : "bg-[#0A0A0B]"}`}>

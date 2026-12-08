@@ -1,0 +1,82 @@
+.ws-page { @apply font-manuscript; }
+body:has(.ws-page) { overflow-x: clip; }
+.ws-page h1, .ws-page h2, .ws-page h3 { text-wrap: balance; }
+.ws-hero, .ws-editorial, .ws-story { display: grid; gap: clamp(1.75rem, 5vw, 5rem); }
+.ws-hero { align-items: center; padding-block: clamp(3rem, 9vw, 8rem) clamp(3rem, 6vw, 5rem); }
+.ws-hero h1 { font-size: clamp(2.65rem, 5vw, 4.65rem); font-weight: 650; line-height: 1.04; letter-spacing: -.055em; }
+.ws-eyebrow { @apply text-sm font-bold uppercase tracking-widest text-manuscript-copper; margin-bottom: 1.1rem; }
+.ws-intro, .ws-editorial p:not(.ws-eyebrow), .ws-story li p { @apply text-manuscript-inkSoft; line-height: 1.65; }
+.ws-intro { font-size: clamp(1.05rem, 1.5vw, 1.22rem); margin-block: 1.4rem 1.7rem; }
+.ws-clay { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 1.5rem; }
+.ws-back { @apply mb-7 inline-flex min-h-11 items-center gap-1 text-sm underline underline-offset-4; }
+.ws-page .ws-project { @apply inline-flex items-center gap-3 rounded-full bg-manuscript-copper px-6 font-bold text-white hover:bg-manuscript-walnut; min-height: 3rem; }
+.ws-page :is(a,button):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.ws-page .ws-project:focus-visible { outline-color: theme('colors.manuscript.ink'); }
+.ws-group-nav { @apply sticky z-30 flex flex-wrap items-center gap-1 border-y border-manuscriptAlpha-ink-20 bg-manuscript-parchment py-2; top: 72px; }
+.ws-group-nav a { @apply inline-flex min-h-11 items-center justify-center rounded-full px-2 text-sm font-bold sm:px-5; }
+.ws-group-nav a[aria-current] { @apply bg-manuscript-ink text-manuscript-parchmentLight; }
+.ws-group-section { padding-block-start: clamp(2.25rem, 5vw, 4rem); scroll-margin-top: 9rem; }
+.ws-group-section h2, .ws-process h2, .ws-editorial h2:not(.ws-eyebrow) { font-size: clamp(2rem, 3.8vw, 3.35rem); font-weight: 600; letter-spacing: -.047em; line-height: 1.12; }
+.ws-group-card { @apply relative block h-full rounded-2xl border border-manuscriptAlpha-ink-20 bg-manuscript-parchmentLight p-5; }
+.ws-group-card .ws-clay { width: 5.25rem; border-radius: 1rem; margin-bottom: 1.35rem; }
+.ws-direction { @apply absolute right-5 top-5 grid size-9 place-items-center rounded-full border border-manuscriptAlpha-ink-20 text-manuscript-copper; }
+.ws-group-card:hover { border-color: theme('colors.manuscript.copper'); }
+.ws-editorial { align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem); border-block: 1px solid theme('colors.manuscriptAlpha.ink-20'); }
+.ws-editorial h2 + p { margin-top: 1.25rem; }
+.ws-editorial .ws-clay { max-width: 21rem; justify-self: center; }
+.ws-example { @apply rounded-3xl border-0 bg-manuscript-parchmentWarm p-6 md:p-10; }
+.ws-example .ws-scenario { @apply text-manuscript-ink; font-size: clamp(1.65rem,3vw,2.65rem); letter-spacing: -.035em; line-height: 1.2; }
+.ws-process { padding-block: clamp(3rem, 7vw, 6rem) 1rem; }
+.ws-story { margin-top: 2.25rem; }
+.ws-sticky { display: none; }
+.ws-workspace { position: relative; overflow: hidden; border-radius: 1.5rem; }
+.ws-story ol { padding-left: 1rem; }
+.ws-story li { position: relative; padding: 0 0 2.5rem 2rem; }
+.ws-story li:not(:last-child)::before { content: ''; position: absolute; inset: .35rem auto 0 0; border-left: 3px dotted theme('colors.manuscriptAlpha.ink-20'); }
+.ws-story li:not(:last-child)::before { border-color: theme('colors.manuscript.copper'); clip-path: inset(0 0 calc(100% - var(--rail-progress, 100%)) 0); }
+.ws-story li::after { content: ''; position: absolute; top: .25rem; left: -.25rem; width: .7rem; height: .7rem; border-radius: 50%; background: theme('colors.manuscript.copper'); }
+.ws-step { display: block; font-size: 3rem; line-height: 1.1; font-weight: 700; color: theme('colors.manuscript.copper'); opacity: .62; }
+.ws-story h3 { font-size: 1.55rem; font-weight: 650; margin-block: .45rem; }
+.ws-mobile-stage { margin-bottom: 1rem; }
+.ws-hero-art { position: relative; }
+.ws-launch { position: absolute; pointer-events: none; overflow: visible; height: auto; color: theme('colors.manuscript.rust'); }
+.ws-flight { top: 2%; right: 4%; width: 32%; }
+.ws-hero-launch { bottom: -1.2rem; right: -.5rem; width: 27%; }
+.ws-launch-rays { opacity: 0; }
+@media (min-width: 768px) {
+  .ws-hero { grid-template-columns: 1.12fr 1fr; padding-top: 8rem; }
+  .ws-editorial { grid-template-columns: 1.4fr 1fr; }
+  .ws-example { grid-template-columns: 1fr 1.4fr; }
+  .ws-story { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .ws-sticky { display: block; position: sticky; top: max(6rem,calc(50vh - 14rem)); }
+  .ws-sticky img { max-height: 65vh; object-fit: contain; }
+  .ws-story li { min-height: 42vh; padding-left: 3rem; }
+  .ws-mobile-stage { display: none; }
+  .ws-group-nav { top: 80px; }
+  .ws-group-section:first-of-type ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ws-enter { from { opacity: .25; transform: translateY(.65rem); } to { opacity: 1; transform: none; } }
+  .ws-hero-art, .ws-hero h1, .ws-hero .ws-intro, .ws-hero .ws-project, .ws-sticky .ws-workspace, .ws-reached h3, .ws-reached p { animation: ws-enter .38s both; }
+  .ws-hero .ws-intro { animation-delay: .06s; }
+  .ws-hero .ws-project { animation-delay: .12s; }
+  .ws-group-card, .ws-direction, .ws-story li::before { transition: transform .2s, border-color .3s; }
+  .ws-group-card:hover .ws-direction { transform: translate(2px,-2px); }
+  .ws-launch[data-launched="false"] { opacity: 0; }
+  .ws-launch[data-launched="true"] .ws-plane { animation: ws-takeoff 1.35s ease-in-out both; }
+  .ws-launch[data-launched="true"] .ws-trail-reveal { animation: ws-draw-trail 1.35s ease-in-out both; }
+  .ws-launch[data-launched="true"] .ws-launch-rays { animation: ws-arrival .55s 1.15s ease-out both; }
+  @keyframes ws-takeoff {
+    0% { transform: translate(12px,83px) rotate(50deg) scale(.68); opacity: 0; }
+    12% { opacity: 1; }
+    25% { transform: translate(48px,84px) rotate(34deg) scale(.86); }
+    50% { transform: translate(82px,76px) rotate(19deg); }
+    75% { transform: translate(115px,57px) rotate(6deg); }
+    100% { transform: translate(146px,28px); }
+  }
+  @keyframes ws-draw-trail { from { transform: scaleX(.06); } to { transform: scaleX(.87); } }
+  @keyframes ws-arrival { 0%,100% { opacity: 0; } 35% { opacity: 1; } }
+  .ws-project svg, .ws-group-card .ws-clay { transition: transform .25s ease-out; }
+  .ws-project:is(:hover,:focus-visible) svg { transform: translateX(3px); }
+  .ws-group-card:is(:hover,:focus-visible) .ws-clay { transform: translateY(-3px) rotate(-2deg); }
+}

@@ -1,0 +1,65 @@
+.ws-miniature {
+  position: absolute;
+  bottom: 4%;
+  right: -0.5rem;
+  width: clamp(4.75rem, 19%, 7rem);
+  padding: .28rem;
+  background: theme('colors.manuscript.parchmentLight');
+  border: 1px solid theme('colors.manuscriptAlpha.ink-20');
+  border-radius: .9rem;
+  box-shadow: 0 5px 15px rgb(63 40 18 / 14%);
+  fill: theme('colors.manuscript.parchmentWarm');
+  stroke: theme('colors.manuscript.walnut');
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.ws-miniature-action {
+  fill: theme('colors.manuscript.parchmentDeep');
+  stroke: theme('colors.manuscript.copper');
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ws-miniature[data-visible="true"] .ws-miniature-action {
+    animation: var(--action) 1.45s cubic-bezier(.24,.68,.32,1) both;
+  }
+  .ws-miniature[data-scene="folding-sitemap"] { --action: ws-branch; }
+  @keyframes ws-branch { from { transform: translateY(-9px) scaleX(.15); opacity: 0; } }
+  .ws-miniature[data-scene="wireframe-layers"] { --action: ws-unstack; }
+  @keyframes ws-unstack { from { transform: translate(-10px,6px) rotate(-7deg); } }
+  .ws-miniature[data-scene="browser-window"] { --action: ws-paint; }
+  @keyframes ws-paint { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  .ws-miniature[data-scene="orbiting-parcel"] { --action: ws-deliver; }
+  @keyframes ws-deliver { from { transform: translate(-24px,-8px) rotate(-12deg); } 70% { transform: translate(2px,0) rotate(3deg); } }
+  .ws-miniature[data-scene="content-blocks"] { --action: ws-insert; }
+  @keyframes ws-insert { from { transform: translateY(12px); opacity: 0; } 70% { transform: translateY(-2px); } }
+  .ws-miniature[data-scene="dashboard-panels"] { --action: ws-expand; }
+  @keyframes ws-expand { from { transform: scale(.48,.84); } 65% { transform: scale(1.04,1); } }
+  .ws-miniature[data-scene="particle-orb"] { --action: ws-reply; }
+  @keyframes ws-reply { from { clip-path: inset(0 100% 0 0); } 30% { clip-path: inset(0 61% 0 0); } 65% { clip-path: inset(0 29% 0 0); } to { clip-path: inset(0); } }
+  .ws-miniature[data-scene="connected-nodes"] { --action: ws-connect; }
+  @keyframes ws-connect { from { transform: translateX(13px); } 65% { transform: translateX(-2px); } }
+  .ws-miniature[data-scene="lens-over-results"] { --action: ws-search; }
+  @keyframes ws-search { from { transform: translate(-19px,-6px); } 55% { transform: translate(-6px,5px); } }
+  .ws-miniature[data-scene="rising-bars"] { --action: ws-measure; }
+  .ws-miniature[data-scene="rising-bars"] .ws-miniature-action { transform-origin: bottom; }
+  @keyframes ws-measure { from { transform: scaleY(.08); } }
+  .ws-miniature[data-scene="speed-dial"] { --action: ws-accelerate; }
+  .ws-miniature[data-scene="speed-dial"] .ws-miniature-action { transform-origin: left bottom; }
+  @keyframes ws-accelerate { from { transform: rotate(-112deg); } 75% { transform: rotate(8deg); } }
+  .ws-miniature[data-scene="moving-focus-ring"] { --action: ws-focus-next; }
+  @keyframes ws-focus-next { 0%,40% { transform: translateY(-20px); } 65%,100% { transform: none; } }
+  .ws-miniature[data-scene="shield-rings"] { --action: ws-verify; }
+  .ws-miniature[data-scene="shield-rings"] .ws-miniature-action { stroke-dasharray: 1; }
+  @keyframes ws-verify { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .ws-miniature[data-scene="server-pipeline"] { --action: ws-deploy; }
+  @keyframes ws-deploy { from { transform: translate(-27px,-23px); } 55% { transform: translate(-27px,0); } }
+  .ws-miniature[data-scene="gears"] { --action: ws-service-turn; }
+  @keyframes ws-service-turn { from { transform: rotate(-150deg); } }
+  .ws-miniature[data-scene="flipping-screen"] { --action: ws-migrate; }
+  @keyframes ws-migrate { from { transform: translateX(-12px) rotateY(78deg); } }
+  .ws-miniature[data-scene="code-layers"] { --action: ws-caret; }
+  @keyframes ws-caret { 0%,40%,75% { opacity: 0; } 20%,60%,100% { opacity: 1; } }
+}
