@@ -13,6 +13,8 @@ import CaseStudies from "./pages/CaseStudies";
 import CaseStudyDetail from "./pages/CaseStudyDetail";
 import NotFound from "./pages/NotFound";
 import { ServicePageTemplate } from "./components/services/ServicePageTemplate";
+import { AIAutomationHubPage } from "@/pages/services/AIAutomationPage";
+import { AIAutomationCategoryPage } from "@/pages/services/AIAutomationCategoryPage";
 import IndustriesPage from "@/pages/IndustriesPage";
 import { IndustryPageRouter } from "@/components/industries/IndustryPageRouter";
 import Portfolio from "./pages/Portfolio";
@@ -70,6 +72,8 @@ const App = () => (
               <Route path="/company/about" element={<AboutPage />} />
               <Route path="/company/founder-letter" element={<FounderLetter />} />
               <Route path="/services" element={<ServicesPage />} />
+              <Route path="/services/ai-automation" element={<AIAutomationHubPage />} />
+              <Route path="/services/ai-automation/:categorySlug" element={<AIAutomationCategoryPage />} />
               <Route path="/services/:slug" element={<ServicePageTemplate />} />
               <Route path="/industries" element={<IndustriesPage />} />
               <Route path="/industries/:slug" element={<IndustryPageRouter />} />

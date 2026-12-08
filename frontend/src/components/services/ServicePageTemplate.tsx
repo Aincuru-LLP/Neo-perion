@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { getServiceBySlug } from '@/data/servicesData';
 import { ServicePage } from '@/components/services/index';
 import { AiSystemsPage } from '@/pages/services/AiSystemsPage';
+import { CloudDevOpsPage } from '@/pages/services/CloudDevOpsPage';
 import { DeepAiEngineeringPage } from '@/pages/services/DeepAiEngineeringPage';
 import { EnterpriseProductPage } from '@/pages/services/EnterpriseProductPage';
 import { CloudWebPlatformPage } from '@/pages/services/CloudWebPlatformPage';
@@ -41,9 +42,10 @@ export const ServicePageTemplate: React.FC = () => {
       // The 5 "What we do" services share one KnackForge-style layout.
       case 'ai-systems-automation':
         return <AiSystemsPage service={service} />;
+      case 'intelligent-operations-automation':
+        return <CloudDevOpsPage service={service} />;
       case 'enterprise-product-engineering':
       case 'cloud-native-web-platforms':
-      case 'intelligent-operations-automation':
       case 'startup-to-scale-engineering':
         return <ServicePage service={service} />;
       // Out-of-scope services keep their existing bespoke pages.

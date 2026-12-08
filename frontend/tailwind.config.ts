@@ -224,8 +224,8 @@ export default {
           '100%': { transform: 'translateY(0px) rotate(-3deg)' },
         },
         "marquee": {
-          from: { transform: 'translateX(0)' },
-          to:   { transform: 'translateX(-50%)' },
+          from: { transform: 'translateX(-50%)' },
+          to:   { transform: 'translateX(0)' },
         },
       },
       animation: {
@@ -239,7 +239,7 @@ export default {
         "dot-pulse": "dot-pulse 1.4s ease-in-out infinite",
         "gradient-x": "gradient-x 3s linear infinite",
         "crystal-float": "crystal-float 14s ease-in-out infinite",
-        "marquee": "marquee 40s linear infinite",
+        "marquee": "marquee 28s linear infinite",
       },
       backdropBlur: {
         'glass-1': '20px',
