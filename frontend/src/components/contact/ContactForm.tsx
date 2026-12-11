@@ -197,7 +197,7 @@ export function ContactForm() {
     }
   };
 
-  const useStarter = (text: string) => {
+  const applyStarter = (text: string) => {
     setValue('message', message ? `${message.trimEnd()} ${text}` : text, { shouldValidate: true });
     messageRef.current?.focus();
   };
@@ -252,7 +252,11 @@ export function ContactForm() {
       onSubmit={(e) => {
         e.preventDefault();
         if (success) return;
-        step < LAST ? goNext() : handleSubmit(onSubmit)(e);
+        if (step < LAST) {
+          goNext();
+        } else {
+          handleSubmit(onSubmit)(e);
+        }
       }}
       className="w-full overflow-hidden rounded-[24px] border"
       style={{ backgroundColor: CARD_SURFACE, borderColor: BORDER, color: BLACK }}
@@ -562,7 +566,7 @@ export function ContactForm() {
                           <button
                             key={text}
                             type="button"
-                            onClick={() => useStarter(text)}
+                            onClick={() => applyStarter(text)}
                             className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-[13px] font-semibold transition hover:border-[#A84A24] hover:text-[#A84A24] ${ring}`}
                             style={{ backgroundColor: CARD_SURFACE, borderColor: BORDER, color: BLACK }}
                           >
