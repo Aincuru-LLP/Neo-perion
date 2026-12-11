@@ -26,8 +26,8 @@ interface ServiceItem {
 const services: ServiceItem[] = [
   { slug: 'ai-systems-automation', title: 'AI Systems', description: 'RAG architectures, LLM orchestration, and production-grade contextual AI integration.', icon: Brain, href: '/services/ai-systems-automation' },
   { slug: 'deep-ai-engineering', title: 'Deep AI Engineering', description: 'Custom fine-tuned models, neural networks, and generative AI for specialized domains.', icon: Sparkles, href: '/services/deep-ai-engineering' },
-  { slug: 'enterprise-product-engineering', title: 'Enterprise Product', description: 'End-to-end scalable product development from concept through launch.', icon: Blocks, href: '/services/enterprise-product-engineering' },
-  { slug: 'cloud-native-web-platforms', title: 'Cloud-Native Web', description: 'High-performance, secure web applications on modern cloud infrastructure.', icon: Cloud, href: '/services/cloud-native-web-platforms' },
+  { slug: 'product-development', title: 'Enterprise Product', description: 'End-to-end scalable product development from concept through launch.', icon: Blocks, href: '/services/product-development' },
+  { slug: 'web-development', title: 'Cloud-Native Web', description: 'High-performance, secure web applications on modern cloud infrastructure.', icon: Cloud, href: '/services/web-development' },
   { slug: 'mobile-product-engineering', title: 'Mobile Engineering', description: 'Native and cross-platform mobile experiences that drive engagement.', icon: Smartphone, href: '/services/mobile-product-engineering' },
   { slug: 'intelligent-operations-automation', title: 'Business Automation', description: 'Intelligent workflow automation and operational efficiency powered by AI.', icon: Cog, href: '/services/intelligent-operations-automation' },
   { slug: 'startup-to-scale-engineering', title: 'Startup Support', description: 'Fractional CTO, MVP development, and technical due diligence for startups.', icon: Rocket, href: '/services/startup-to-scale-engineering' },

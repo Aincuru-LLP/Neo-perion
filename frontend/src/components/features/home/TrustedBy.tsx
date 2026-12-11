@@ -1,5 +1,7 @@
 import * as React from "react";
 
+import { cn } from "@/lib/utils";
+
 // Real client logos (uploaded to public/images). Spaces in filenames are URL-encoded.
 interface LogoItem {
   src: string;
@@ -23,6 +25,9 @@ const LOGOS: LogoItem[] = [
     className: "invert mix-blend-multiply dark:invert-0 dark:mix-blend-screen" 
   },
   { src: "/images/images.png", alt: "Garden City University" },
+  { src: "/images/ads2publish.png", alt: "Ads2Publish", className: "h-6 md:h-8" },
+  { src: "/images/dheerah.png", alt: "Dheerah Designer Boutique", className: "h-16 md:h-24" },
+  { src: "/images/taxla.png", alt: "Taxla Services", className: "h-16 md:h-24" },
 ];
 
 function LogoRow({ hidden = false }: { hidden?: boolean }) {
@@ -34,7 +39,7 @@ function LogoRow({ hidden = false }: { hidden?: boolean }) {
             src={logo.src}
             alt={hidden ? "" : logo.alt}
             loading="lazy"
-            className={`h-10 w-auto object-contain md:h-14 ${logo.className || ""}`}
+            className={cn("h-10 w-auto object-contain md:h-14", logo.className)}
           />
         </div>
       ))}

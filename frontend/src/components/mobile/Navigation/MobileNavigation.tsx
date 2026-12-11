@@ -18,8 +18,8 @@ import {
 const SERVICES_NAV = [
   { label: 'All Services Overview', href: '/services', badge: 'Hub' },
   { label: 'AI Solutions', href: '/services/ai-systems-automation' },
-  { label: 'Product Development', href: '/services/enterprise-product-engineering' },
-  { label: 'Web Development', href: '/services/cloud-native-web-platforms' },
+  { label: 'Product Development', href: '/services/product-development' },
+  { label: 'Web Development', href: '/services/web-development' },
   { label: 'Cloud & DevOps', href: '/services/intelligent-operations-automation' },
   { label: 'Technical Consulting', href: '/services/startup-to-scale-engineering' },
 ];

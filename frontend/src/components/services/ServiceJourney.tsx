@@ -1,7 +1,9 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { useRef } from "react";
 import { CheckCircle2 } from "lucide-react";
 import type { ServiceData } from "@/data/servicesData";
 import { getIcon } from "./serviceIcons";
+import { ProductDeliveryTimeline } from "./ProductDeliveryTimeline";
 
 const STEP_IMAGES: Record<string, string> = {
   'Discover':       '/images/database-storage.png',
@@ -16,14 +18,47 @@ const STEP_IMAGES: Record<string, string> = {
   // startup-to-scale
   'Audit':    '/images/checklist.png',
   'Assess':   '/images/monitoring-system.png',
-  'Roadmap':  '/images/pipeline.png',
+  'Roadmap':  '/images/pipeline.png' ,
   'Execute':  '/images/board.png',
 };
 
 const COLORFUL = new Set<string>([]);
 
-export function ServiceJourney({ service, theme = "dark" }: { service: ServiceData; theme?: "dark" | "manuscript" }) {
+function GrowthTreeStep({ step, index, total, progress, reducedMotion, theme, imgSrc, isColorful }: { step: NonNullable<ServiceData['journey']>[number]; index: number; total: number; progress: MotionValue<number>; reducedMotion: boolean; theme: 'dark' | 'manuscript'; imgSrc?: string; isColorful?: boolean }) {
+  const start = index / total;
+  const revealAt = Math.min(0.9, start + 0.08);
+  const reveal = useTransform(progress, [start, revealAt], [0, 1]);
+  const x = useTransform(reveal, [0, 1], [-16, 0]);
+  const opacity = useTransform(reveal, [0, 1], [0.35, 1]);
+  const branchScale = useTransform(progress, [start, revealAt], [0, 1]);
+  const pulseX = useTransform(progress, [start, revealAt], ['0%', '100%']);
+
+  return <motion.div style={reducedMotion ? undefined : { opacity, x }} className={`group relative grid grid-cols-1 gap-6 border-b p-7 last:border-0 md:grid-cols-[80px_1fr_1fr] md:gap-10 md:items-center lg:p-9 ${theme === 'manuscript' ? 'border-manuscript-walnut/15 hover:bg-manuscript-parchmentWarm/40' : 'border-white/10 hover:bg-white/5'}`}>
+    <div aria-hidden="true" className={`absolute left-0 top-0 h-full w-[3px] scale-y-0 origin-center rounded-r transition-transform duration-200 group-hover:scale-y-100 ${theme === 'manuscript' ? 'bg-manuscript-copper' : 'bg-brand'}`} />
+    <motion.div aria-hidden="true" style={reducedMotion ? undefined : { scaleX: branchScale, transformOrigin: 'left' }} className="absolute left-0 top-[58px] z-10 h-px w-[62px] bg-manuscript-copper/55 md:top-1/2 md:w-[66px]">
+      {!reducedMotion && <motion.span style={{ x: pulseX }} className="absolute -top-[1px] left-0 h-[3px] w-3 -translate-x-1/2 rounded-full bg-manuscript-copper shadow-[0_0_8px_rgba(168,74,40,.8)]" />}
+    </motion.div>
+    <div className={`relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl shadow-lg transition-transform duration-200 group-hover:scale-105 ${isColorful ? 'parchment-surface' : theme === 'manuscript' ? 'bg-manuscript-parchmentWarm border border-manuscript-walnut/15' : 'bg-white/5 border border-white/10'}`}>
+      {imgSrc ? <img src={imgSrc} alt={step.title} className="h-9 w-9 object-contain" style={theme === 'dark' && !isColorful ? { filter: 'invert(1) brightness(0) invert(1)' } : undefined} /> : (() => { const Icon = getIcon(step.icon); return <Icon className={theme === 'manuscript' ? 'text-manuscript-copper' : 'text-brand'} size={28} strokeWidth={1.75} />; })()}
+    </div>
+    <motion.div style={reducedMotion ? undefined : { opacity: reveal }}>
+      <div className="mb-2 flex items-center gap-3"><span className={`font-mono text-[10px] font-bold tracking-widest ${theme === 'manuscript' ? 'text-manuscript-copper' : 'text-brand'}`}>{String(index + 1).padStart(2, '0')}</span><div className={`h-px w-6 ${theme === 'manuscript' ? 'bg-manuscript-copper/30' : 'bg-brand/30'}`} /></div>
+      <h3 className={`text-[1.2rem] font-bold ${theme === 'manuscript' ? 'text-manuscript-ink' : 'text-white'}`}>{step.title}</h3>
+      <p className={`mt-2 text-[14px] leading-relaxed ${theme === 'manuscript' ? 'text-manuscript-inkSoft' : 'text-white/70'}`}>{step.description}</p>
+    </motion.div>
+    {step.benefits && step.benefits.length > 0 && <motion.ul style={reducedMotion ? undefined : { opacity: reveal }} className="flex flex-col gap-2.5">{step.benefits.map((benefit) => <li key={benefit} className="flex items-center gap-3"><CheckCircle2 size={16} className={`shrink-0 ${theme === 'manuscript' ? 'text-manuscript-copper' : 'text-brand'}`} strokeWidth={2} /><span className={`text-[13px] ${theme === 'manuscript' ? 'text-manuscript-inkSoft' : 'text-white/70'}`}>{benefit}</span></li>)}</motion.ul>}
+  </motion.div>;
+}
+
+export function ServiceJourney({ service, theme = "dark", growthTree = false }: { service: ServiceData; theme?: "dark" | "manuscript"; growthTree?: boolean }) {
+  const reducedMotion = useReducedMotion();
+  const stepsRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: stepsRef, offset: ['start 80%', 'end 25%'] });
+  const trunkScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
   if (!service.journey || service.journey.length === 0) return null;
+  if (theme === "manuscript" && service.slug === "enterprise-product-engineering") {
+    return <ProductDeliveryTimeline steps={service.journey} />;
+  }
 
   return (
     <section className={`py-24 ${theme === "manuscript" ? "bg-manuscript-parchment" : "bg-manuscript-parchmentDark"}`}>
@@ -45,8 +80,13 @@ export function ServiceJourney({ service, theme = "dark" }: { service: ServiceDa
         </div>
 
         {/* Steps */}
-        <div className={`relative flex flex-col overflow-hidden rounded-2xl border ${theme === "manuscript" ? "border-manuscript-walnut/15 bg-manuscript-parchmentLight shadow-[0_4px_16px_rgba(31,26,20,0.03)]" : "border-white/10"}`}>
+        <div ref={stepsRef} className={`relative flex flex-col overflow-hidden rounded-2xl border ${theme === "manuscript" ? "border-manuscript-walnut/15 bg-manuscript-parchmentLight shadow-[0_4px_16px_rgba(31,26,20,0.03)]" : "border-white/10"}`}>
+          {growthTree && <motion.div aria-hidden="true" style={reducedMotion ? { scaleY: 0 } : { scaleY: trunkScale }} className="absolute bottom-8 left-[30px] top-8 z-10 w-[2px] origin-top bg-manuscript-copper/70 shadow-[0_0_8px_rgba(168,74,40,.25)] md:left-[39px]" />}
           {service.journey.map((step, i) => {
+            if (growthTree) {
+              const imgSrc = STEP_IMAGES[step.title];
+              return <GrowthTreeStep key={step.title} step={step} index={i} total={service.journey!.length} progress={scrollYProgress} reducedMotion={Boolean(reducedMotion)} theme={theme} imgSrc={imgSrc} isColorful={imgSrc ? COLORFUL.has(imgSrc) : false} />;
+            }
             const Icon = getIcon(step.icon);
             const imgSrc = STEP_IMAGES[step.title];
             const isColorful = imgSrc && COLORFUL.has(imgSrc);

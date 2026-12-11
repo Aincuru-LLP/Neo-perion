@@ -10,7 +10,7 @@ export const Hero = () => {
   const [showBio, setShowBio] = useState(false);
 
   return (
-    <section className="parchment-surface relative flex min-h-screen items-center overflow-hidden">
+    <section className="parchment-surface relative flex min-h-screen items-center overflow-hidden pb-24 pt-28 sm:pt-32 lg:py-0">
       {/* Ambient fluid — recoloured to muted walnut/rust/gold manuscript tones */}
       <div className="absolute inset-0 z-0 opacity-60">
         <LiquidEther
@@ -28,16 +28,16 @@ export const Hero = () => {
       {/* Fade to parchment at the very bottom for a clean section transition */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-40 bg-gradient-to-b from-transparent to-manuscript-parchment" />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-6 lg:px-8">
-        <div className="grid items-center gap-x-12 gap-y-10 lg:grid-cols-12">
+      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-x-12 gap-y-8 md:gap-y-10 lg:grid-cols-12">
           {/* Headline — keyword-aligned for SEO (Aincuru brand + what we do) */}
           <div className="lg:col-span-7">
-            <p className="chapter-eyebrow mb-5">Context Before Intelligence</p>
-            <h1 className="font-manuscript text-[clamp(32px,4.6vw,60px)] font-semibold leading-[1.06] tracking-[-0.015em] text-manuscript-ink">
+            <p className="chapter-eyebrow mb-4 md:mb-5">Context Before Intelligence</p>
+            <h1 className="font-manuscript text-[clamp(28px,7.6vw,52px)] font-semibold lg:text-[clamp(32px,4.6vw,60px)] leading-[1.06] tracking-[-0.015em] text-manuscript-ink">
               <span className="block">Aincuru — Building AI-Powered</span>
               <span className="block italic text-manuscript-rustDeep">Digital Solutions &amp; Software Systems</span>
             </h1>
-            <hr className="ink-rule--gold ink-rule-draw mt-8 w-48" />
+            <hr className="ink-rule--gold ink-rule-draw mt-6 w-32 sm:w-40 md:mt-8 lg:w-48" />
           </div>
 
           {/* Right support block — answer-first paragraph above the eyebrow heading.
@@ -71,8 +71,8 @@ export const Hero = () => {
                 </motion.div>
               )}
             </AnimatePresence>
-            <h2 className="font-manuscript text-2xl font-semibold text-manuscript-ink">Built for what comes next</h2>
-            <p className="mt-4 max-w-sm font-manuscriptBody text-[15px] leading-relaxed text-manuscript-inkMuted">
+            <h2 className="font-manuscript text-xl font-semibold text-manuscript-ink sm:text-2xl">Built for what comes next</h2>
+            <p className="mt-3 max-w-md font-manuscriptBody text-sm sm:text-[15px] lg:mt-4 lg:max-w-sm text-[15px] leading-relaxed text-manuscript-inkMuted">
               In a world of constant change, durable engineering wins. We help teams ship AI-native
               products in weeks — and keep evolving them long after launch.
             </p>

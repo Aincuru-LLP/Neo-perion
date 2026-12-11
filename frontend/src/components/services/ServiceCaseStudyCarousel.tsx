@@ -46,15 +46,17 @@ export function ServiceCaseStudyCarousel({ service, theme = "dark" }: { service:
   if (isLoading || stories.length === 0) return null;
   const safeIndex = index % stories.length;
   const story = stories[safeIndex];
+  const blendTop = theme === "manuscript" && service.slug === "enterprise-product-engineering";
+  const showLearningWorkspace = service.slug === "enterprise-product-engineering" && story.slug === "edtech-saas-platform";
 
   return (
     <section
-      className={`relative overflow-hidden py-24 ${theme === "manuscript" ? "bg-manuscript-parchment border-y border-manuscript-walnut/15" : "bg-manuscript-parchmentDark"}`}
+      className={`relative overflow-hidden py-24 ${theme === "manuscript" ? "bg-manuscript-parchment border-manuscript-walnut/15" : "bg-manuscript-parchmentDark"} ${theme === "manuscript" && !blendTop ? "border-y" : ""}`}
       onMouseEnter={() => (paused.current = true)}
       onMouseLeave={() => (paused.current = false)}
     >
       {/* Auto-progress bar */}
-      <div className={`absolute inset-x-0 top-0 h-[2px] ${theme === "manuscript" ? "bg-manuscript-walnut/10" : "bg-white/5"}`}>
+      <div hidden={blendTop && stories.length < 2} className={`absolute h-[2px] ${blendTop ? "inset-x-[6%] top-12" : "inset-x-0 top-0"} ${theme === "manuscript" ? "bg-manuscript-walnut/10" : "bg-white/5"}`}>
         <div
           className="h-full bg-manuscript-copper transition-none"
           style={{ width: `${progress}%` }}
@@ -124,8 +126,8 @@ export function ServiceCaseStudyCarousel({ service, theme = "dark" }: { service:
                   <h3 className={`font-manuscript text-[clamp(2rem,3.5vw,3.25rem)] font-bold leading-[1.05] tracking-tight ${theme === "manuscript" ? "text-manuscript-ink" : "text-white"}`}>
                     {story.title}
                   </h3>
-                  <p className={`mt-6 text-lg leading-relaxed ${theme === "manuscript" ? "text-manuscript-inkSoft" : "text-white/70"}`}>
-                    {story.card_description || story.short_description}
+                  <p className={`mt-6 line-clamp-3 text-lg leading-relaxed ${theme === "manuscript" ? "text-manuscript-inkSoft" : "text-white/70"}`}>
+                    {story.problem}
                   </p>
               </div>
 
@@ -195,7 +197,22 @@ export function ServiceCaseStudyCarousel({ service, theme = "dark" }: { service:
                 transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
                 className="relative"
               >
-                {/* Glow halo behind image */}
+                {showLearningWorkspace ? (
+                  <img
+                    src="/images/edtech-learning-workspace.png"
+                    alt="Clay illustration of a student using a laptop to attend an online class"
+                    width={1672}
+                    height={941}
+                    loading="lazy"
+                    decoding="async"
+                    className="block h-auto w-full"
+                    style={{
+                      maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent), linear-gradient(to bottom, transparent, black 12%, black 88%, transparent)',
+                      maskComposite: 'intersect',
+                    }}
+                  />
+                ) : (
+                  <>
                 <div className="absolute -inset-6 rounded-3xl bg-manuscript-copper/[0.07] blur-3xl" />
                 {/* Image card */}
                 <div className="relative overflow-hidden rounded-2xl ring-1 ring-white/[0.07] shadow-[0_32px_80px_rgba(0,0,0,0.6)]">
@@ -207,6 +224,8 @@ export function ServiceCaseStudyCarousel({ service, theme = "dark" }: { service:
                   {/* Gradient vignette */}
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-manuscript-parchmentDark/40 via-transparent to-transparent" />
                 </div>
+                  </>
+                )}
               </motion.div>
             </AnimatePresence>
           </div>
