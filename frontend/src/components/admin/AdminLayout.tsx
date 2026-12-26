@@ -7,6 +7,7 @@ import {
   Users,
   FileText,
   Briefcase,
+  Inbox,
   Settings,
   LogOut,
   Menu
@@ -38,6 +39,7 @@ export const AdminLayout: React.FC = () => {
     { name: 'Portfolio', path: '/admin/portfolio', icon: Briefcase },
     { name: 'Testimonials', path: '/admin/testimonials', icon: FileText },
     { name: 'Careers', path: '/admin/careers', icon: Briefcase },
+    { name: 'Applications', path: '/admin/applications', icon: Inbox },
     { name: 'Talent Network', path: '/admin/talent-network', icon: Users },
     { name: 'Services', path: '/admin/services', icon: FileText },
     { name: 'Analytics', path: '/admin/analytics', icon: LayoutDashboard },

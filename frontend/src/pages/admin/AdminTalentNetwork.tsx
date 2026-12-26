@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from "react-helmet-async";
+import { Link } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { openResume } from '@/services/applicationService';
 import { Mail, Paperclip, ChevronDown, CheckCircle, XCircle } from 'lucide-react';
@@ -62,7 +63,9 @@ export default function AdminTalentNetwork() {
       <div className="flex justify-between items-center mb-8">
         <div>
           <h1 className="text-3xl font-bold text-white mb-2">Talent Network</h1>
-          <p className="text-slate-400">Review spontaneous applications from the careers page.</p>
+          <p className="text-slate-400">People who applied without a specific job. For applications to a posted job, see{' '}
+            <Link to="/admin/applications" className="text-neo-blue hover:underline">Applications</Link>.
+          </p>
         </div>
       </div>
 
