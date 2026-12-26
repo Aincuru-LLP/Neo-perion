@@ -42,10 +42,10 @@ export default function CareersAdmin() {
     setEditingCareer(career);
     setTitle(career.title);
     setDepartment(career.department);
-    setType(career.type);
+    setType(career.employment_type || 'Full-time');
     setLocation(career.location);
     setDescription(career.description);
-    setOpen(career.open);
+    setOpen(career.published ?? true);
   };
 
   const handleCreateNew = () => {
@@ -64,10 +64,10 @@ export default function CareersAdmin() {
       const payload = {
         title,
         department,
-        type,
+        employment_type: type,
         location,
         description,
-        open
+        published: open
       };
 
       if (editingCareer.id === 'new') {
@@ -247,7 +247,7 @@ export default function CareersAdmin() {
                   </td>
                   <td className="p-4">
                     <div className="flex items-center gap-1.5 text-slate-400 text-sm mb-1">
-                      <Briefcase size={14} /> {career.type}
+                      <Briefcase size={14} /> {career.employment_type}
                     </div>
                     <div className="flex items-center gap-1.5 text-slate-400 text-sm">
                       <MapPin size={14} /> {career.location}
@@ -255,11 +255,11 @@ export default function CareersAdmin() {
                   </td>
                   <td className="p-4">
                     <span className={`inline-flex items-center px-2 py-1 rounded-md text-xs font-medium border ${
-                      career.open 
+                      career.published 
                         ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                         : 'bg-slate-500/10 text-slate-400 border-slate-500/20'
                     }`}>
-                      {career.open ? 'Active' : 'Closed'}
+                      {career.published ? 'Active' : 'Closed'}
                     </span>
                   </td>
                   <td className="p-4 text-right">

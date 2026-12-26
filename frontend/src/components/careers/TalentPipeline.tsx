@@ -1,6 +1,7 @@
 import React, { useState, useRef } from "react";
 import { Send, Briefcase, UploadCloud, Loader2, AlertCircle } from "lucide-react";
 import { supabase } from '@/lib/supabase';
+import { notifyApplication, RESUME_DOCUMENT_OR_IMAGE_TYPES, uploadResume, validateResume } from '@/services/applicationService';
 
 const AREAS = ["Full-Stack Engineering", "AI/ML Engineering", "DevOps & Cloud", "Product Design", "Product Management", "Other"];
 
@@ -26,9 +27,9 @@ export const TalentPipeline: React.FC<TalentPipelineProps> = ({ theme = 'dark' }
     if (e.target.files && e.target.files[0]) {
       const selectedFile = e.target.files[0];
       
-      // 5MB limit (5 * 1024 * 1024 bytes)
-      if (selectedFile.size > 5 * 1024 * 1024) {
-        setErrorMsg("File size exceeds 5MB limit. Please upload a smaller file.");
+      const fileError = validateResume(selectedFile, RESUME_DOCUMENT_OR_IMAGE_TYPES);
+      if (fileError) {
+        setErrorMsg(fileError);
         setFile(null);
         if (fileInputRef.current) {
           fileInputRef.current.value = "";
@@ -52,38 +53,27 @@ export const TalentPipeline: React.FC<TalentPipelineProps> = ({ theme = 'dark' }
     setErrorMsg('');
 
     try {
-      // 1. Upload Resume to Cloudinary via Backend Route
-      const formData = new FormData();
-      formData.append('file', file);
-
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-      const uploadRes = await fetch(`${apiUrl}/upload`, {
-        method: 'POST',
-        body: formData,
-      });
-
-      if (!uploadRes.ok) {
-        throw new Error('Failed to upload resume. Please try again.');
-      }
-
-      const uploadData = await uploadRes.json();
-      const resumeUrl = uploadData.url;
+      // 1. Upload Resume to the private bucket
+      const resumePath = await uploadResume(file, 'talent-network');
 
       // 2. Submit data to Supabase
+      const applicationId = crypto.randomUUID();
       const { error: dbError } = await supabase
         .from('talent_network')
         .insert({
+          id: applicationId,
           name,
           email,
           area,
           message: msg,
-          resume_url: resumeUrl,
+          resume_url: resumePath,
           status: 'pending'
         });
 
       if (dbError) throw dbError;
 
       setSubmitted(true);
+      void notifyApplication('talent_network', applicationId);
     } catch (err: any) {
       console.error(err);
       setErrorMsg(err.message || 'An unexpected error occurred.');

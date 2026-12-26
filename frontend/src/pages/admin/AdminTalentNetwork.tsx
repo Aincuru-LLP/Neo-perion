@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from "react-helmet-async";
 import { supabase } from '@/lib/supabase';
+import { openResume } from '@/services/applicationService';
 import { Mail, Paperclip, ChevronDown, CheckCircle, XCircle } from 'lucide-react';
 import { format } from 'date-fns';
 
@@ -104,9 +105,9 @@ export default function AdminTalentNetwork() {
                   <td className="p-4 align-top w-1/3">
                     <div className="flex flex-col gap-2">
                       {app.resume_url && (
-                        <a href={app.resume_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm text-neo-blue hover:underline w-fit">
+                        <button type="button" onClick={() => openResume(app.resume_url)} className="inline-flex items-center gap-1.5 text-sm text-neo-blue hover:underline w-fit">
                           <Paperclip size={14} /> View Resume
-                        </a>
+                        </button>
                       )}
                       {app.message && (
                         <div className="mt-2 text-sm text-slate-300">

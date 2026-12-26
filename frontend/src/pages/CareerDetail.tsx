@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { supabase } from '@/lib/supabase';
+import { notifyApplication, RESUME_DOCUMENT_TYPES, uploadResume, validateResume } from '@/services/applicationService';
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ArrowLeft, MapPin, Clock, Briefcase, Upload, CheckCircle2, AlertCircle } from 'lucide-react';
@@ -67,13 +68,9 @@ export default function CareerDetail() {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
       const file = e.target.files[0];
-      if (file.size > 5 * 1024 * 1024) {
-        setResumeError('File size must be less than 5MB');
-        setResumeFile(null);
-      } else {
-        setResumeError('');
-        setResumeFile(file);
-      }
+      const fileError = validateResume(file, RESUME_DOCUMENT_TYPES);
+      setResumeError(fileError ?? '');
+      setResumeFile(fileError ? null : file);
     }
   };
 
@@ -88,20 +85,14 @@ export default function CareerDetail() {
     
     try {
       // 1. Upload Resume
-      const fileExt = resumeFile.name.split('.').pop();
-      const fileName = `${Math.random().toString(36).substring(2)}-${Date.now()}.${fileExt}`;
-      const filePath = `${job.id}/${fileName}`;
-      
-      const { error: uploadError } = await supabase.storage
-        .from('resumes')
-        .upload(filePath, resumeFile);
-        
-      if (uploadError) throw new Error('Failed to upload resume');
+      const filePath = await uploadResume(resumeFile, job.id);
       
       // 2. Submit Application
+      const applicationId = crypto.randomUUID();
       const { error: dbError } = await supabase
         .from('job_applications')
         .insert({
+          id: applicationId,
           job_id: job.id,
           full_name: data.full_name,
           email: data.email,
@@ -116,6 +107,7 @@ export default function CareerDetail() {
       if (dbError) throw new Error('Failed to submit application');
       
       setSuccess(true);
+      void notifyApplication('job_applications', applicationId);
     } catch (err: any) {
       setErrorMsg(err.message || 'Something went wrong. Please try again.');
     } finally {
@@ -316,7 +308,7 @@ export default function CareerDetail() {
                   </div>
 
                   <div>
-                    <label htmlFor="resume-upload" className={`block text-sm font-semibold mb-1.5 ${isLight ? 'text-neutral-200' : 'text-slate-300'}`}>Resume * (PDF, max 5MB)</label>
+                    <label htmlFor="resume-upload" className={`block text-sm font-semibold mb-1.5 ${isLight ? 'text-neutral-200' : 'text-slate-300'}`}>Resume * (PDF or Word, max 5MB)</label>
                     <div className="relative">
                       <input 
                         type="file" 

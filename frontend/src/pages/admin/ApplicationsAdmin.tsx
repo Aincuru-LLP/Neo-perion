@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from "react-helmet-async";
 import { supabase } from '@/lib/supabase';
+import { getSafeUrl, openResume } from '@/services/applicationService';
 import { Mail, Phone, ExternalLink, Paperclip, ChevronDown, CheckCircle, XCircle } from 'lucide-react';
 import { format } from 'date-fns';
 
@@ -96,7 +97,7 @@ export default function ApplicationsAdmin() {
               applications.map((app) => (
                 <tr key={app.id} className="hover:bg-white/[0.02] transition-colors group">
                   <td className="p-4 align-top">
-                    <div className="font-bold text-white mb-1">{app.name}</div>
+                    <div className="font-bold text-white mb-1">{app.full_name}</div>
                     <div className="flex items-center gap-1.5 text-slate-400 text-sm mb-1">
                       <Mail size={14} /> {app.email}
                     </div>
@@ -117,28 +118,34 @@ export default function ApplicationsAdmin() {
                   <td className="p-4 align-top">
                     <div className="flex flex-col gap-2">
                       {app.resume_url && (
-                        <a href={app.resume_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm text-neo-blue hover:underline w-fit">
+                        <button type="button" onClick={() => openResume(app.resume_url)} className="inline-flex items-center gap-1.5 text-sm text-neo-blue hover:underline w-fit">
                           <Paperclip size={14} /> View Resume
-                        </a>
+                        </button>
                       )}
-                      {app.linkedin && (
+                      {getSafeUrl(app.linkedin) && (
                         <a href={app.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm text-slate-300 hover:text-white transition-colors w-fit">
                           <ExternalLink size={14} /> LinkedIn Profile
                         </a>
                       )}
-                      {app.portfolio && (
+                      {getSafeUrl(app.portfolio) && (
                         <a href={app.portfolio} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm text-slate-300 hover:text-white transition-colors w-fit">
                           <ExternalLink size={14} /> Portfolio
                         </a>
+                      )}
+                      {app.cover_letter && (
+                        <div className="mt-2 max-w-md whitespace-pre-wrap break-words text-sm text-slate-300">
+                          <strong>Cover letter:</strong> {app.cover_letter}
+                        </div>
                       )}
                     </div>
                   </td>
                   <td className="p-4 align-top">
                     <select 
-                      value={app.status}
+                      value={app.status || 'new'}
                       onChange={(e) => updateStatus(app.id, e.target.value)}
                       className={`text-xs font-medium px-2.5 py-1.5 rounded-md border focus:outline-none appearance-none cursor-pointer ${getStatusColor(app.status)}`}
                     >
+                      <option value="new">New</option>
                       <option value="pending">Pending</option>
                       <option value="reviewed">Reviewed</option>
                       <option value="interview">Interview</option>
