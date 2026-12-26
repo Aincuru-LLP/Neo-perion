@@ -52,7 +52,7 @@ interface JobApplicationFormProps {
 
 export function JobApplicationForm({ jobId, jobTitle }: JobApplicationFormProps) {
   const [submitting, setSubmitting] = useState(false);
-  const [submittedEmail, setSubmittedEmail] = useState('');
+  const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [resumeError, setResumeError] = useState('');
@@ -102,7 +102,7 @@ export function JobApplicationForm({ jobId, jobTitle }: JobApplicationFormProps)
         throw new Error('Failed to submit application. Please try again.');
       }
 
-      setSubmittedEmail(data.email);
+      setSubmitted(true);
       void notifyApplication('job_applications', applicationId);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
@@ -129,7 +129,7 @@ export function JobApplicationForm({ jobId, jobTitle }: JobApplicationFormProps)
     </div>
   );
 
-  if (submittedEmail) {
+  if (submitted) {
     return (
       <div role="status" className="py-4 text-center">
         <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-manuscript-rust text-manuscript-parchmentLight">
@@ -140,8 +140,8 @@ export function JobApplicationForm({ jobId, jobTitle }: JobApplicationFormProps)
           Thank you for applying for <strong className="break-words">{jobTitle}</strong>. We've received your details and resume.
         </p>
         <p className="mt-5 rounded-md border border-manuscript-walnut/20 bg-manuscript-parchment p-4 text-sm leading-relaxed text-manuscript-inkMuted">
-          Our team will contact you at<br />
-          <strong className="break-all text-base text-manuscript-ink">{submittedEmail}</strong>
+          Our team will contact you soon. Questions? Email us at<br />
+          <a href="mailto:hello@aincuru.com" className="break-all text-base font-bold text-manuscript-ink hover:text-manuscript-rust transition-colors">hello@aincuru.com</a>
         </p>
         <Link to="/company/careers" className="btn-manuscript-primary mt-6 w-full">Back to careers</Link>
       </div>
