@@ -15,10 +15,9 @@ export const useCookieConsent = () => {
   const [prefs, setPrefs] = useState<CookieConsentState | null>(null);
 
   useEffect(() => {
-    // Check initial state
-    if (!hasConsented()) {
-      setVisible(true);
-    } else {
+    // The banner never opens on page load; it only opens from the footer's
+    // "Cookie settings" link. Without a saved choice, consent-gated analytics stay off.
+    if (hasConsented()) {
       setPrefs(getConsent());
       initAnalytics(); // Initialize if already consented
     }
