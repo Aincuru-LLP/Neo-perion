@@ -9,7 +9,7 @@ import { supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
 import { notifyApplication, RESUME_DOCUMENT_TYPES, uploadResume, validateResume } from '@/services/applicationService';
 
-const applicationSchema = z.object({
+export const applicationSchema = z.object({
   full_name: z.string().min(2, 'Name is required'),
   email: z.string().email('Valid email is required'),
   phone: z.string().optional(),
