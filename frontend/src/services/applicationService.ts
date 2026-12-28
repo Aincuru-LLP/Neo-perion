@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase';
+import type { ApplicationStatus, JobApplication, JobApplicationInput, JobOption } from '@/types/application';
 
 const RESUME_BUCKET = 'resumes';
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
@@ -40,6 +41,66 @@ export async function notifyApplication(
   } catch (err) {
     console.error('Application saved, but the email notification failed:', err);
   }
+}
+
+export async function listApplications(): Promise<JobApplication[]> {
+  const { data, error } = await supabase
+    .from('job_applications')
+    .select('*, careers(title, department)')
+    .order('created_at', { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as JobApplication[];
+}
+
+export async function listJobOptions(): Promise<JobOption[]> {
+  const { data, error } = await supabase.from('careers').select('id, title').order('title');
+  if (error) throw error;
+  return data ?? [];
+}
+
+/** Returns false when the file could not be removed. RLS refusals come back as an empty list, not an error. */
+async function removeResume(resumeUrl: string | null): Promise<boolean> {
+  if (!resumeUrl || getSafeUrl(resumeUrl)) return true;
+  const { data, error } = await supabase.storage.from(RESUME_BUCKET).remove([resumeUrl]);
+  if (error || !data?.length) {
+    console.error('Resume file was not removed:', error);
+    return false;
+  }
+  return true;
+}
+
+/** Creates an application, or updates `existing`. A new resume replaces the old file. */
+export async function saveApplication(
+  input: JobApplicationInput,
+  resume: File | null,
+  existing?: JobApplication
+): Promise<void> {
+  const resumePath = resume ? await uploadResume(resume, input.job_id ?? 'manual') : null;
+  const payload = resumePath ? { ...input, resume_url: resumePath } : input;
+  const table = supabase.from('job_applications');
+  const { data, error } = await (existing
+    ? table.update(payload).eq('id', existing.id).select('id')
+    : table.insert(payload).select('id'));
+
+  if (error || !data?.length) {
+    await removeResume(resumePath);
+    throw error ?? new Error('Application was not saved');
+  }
+  if (existing && resumePath) await removeResume(existing.resume_url);
+}
+
+export async function updateApplicationStatus(id: string, status: ApplicationStatus): Promise<void> {
+  const { data, error } = await supabase.from('job_applications').update({ status }).eq('id', id).select('id');
+  if (error) throw error;
+  if (!data?.length) throw new Error('Status was not updated');
+}
+
+/** Deletes the application and its resume. Resolves to false when only the resume file is left behind. */
+export async function deleteApplication(application: JobApplication): Promise<boolean> {
+  const { data, error } = await supabase.from('job_applications').delete().eq('id', application.id).select('id');
+  if (error) throw error;
+  if (!data?.length) throw new Error('Application was not deleted');
+  return removeResume(application.resume_url);
 }
 
 /** Applicant-supplied links are untrusted: only http(s) is safe to render as a link. */

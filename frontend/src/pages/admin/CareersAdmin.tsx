@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from "react-helmet-async";
 import { supabase } from '@/lib/supabase';
-import { Plus, Edit2, Trash2, Check, X, MapPin, Briefcase } from 'lucide-react';
-import { format } from 'date-fns';
+import { Plus, Edit2, Trash2, Check, MapPin, Briefcase } from 'lucide-react';
+import { toast } from 'sonner';
+import { ConfirmDialog } from '@/components/admin/ConfirmDialog';
 
 export default function CareersAdmin() {
   const [careers, setCareers] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [editingCareer, setEditingCareer] = useState<any | null>(null);
+  const [deletingCareer, setDeletingCareer] = useState<any | null>(null);
 
   // Form State
   const [title, setTitle] = useState('');
@@ -59,10 +61,14 @@ export default function CareersAdmin() {
   };
 
   const handleSave = async () => {
+    if (!title.trim() || !description.trim()) {
+      toast.error('Job title and description are required.');
+      return;
+    }
     setIsSaving(true);
     try {
       const payload = {
-        title,
+        title: title.trim(),
         department,
         employment_type: type,
         location,
@@ -82,20 +88,24 @@ export default function CareersAdmin() {
       fetchCareers();
     } catch (err) {
       console.error('Error saving career:', err);
-      alert('Failed to save career');
+      toast.error('Could not save the job. Please try again.');
     } finally {
       setIsSaving(false);
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if(!window.confirm('Are you sure you want to delete this job posting?')) return;
+  const handleDelete = async () => {
+    const { id } = deletingCareer;
+    setDeletingCareer(null);
     try {
-      const { error } = await supabase.from('careers').delete().eq('id', id);
+      const { data, error } = await supabase.from('careers').delete().eq('id', id).select('id');
       if (error) throw error;
+      if (!data?.length) throw new Error('No job was deleted');
+      toast.success('Job deleted');
       fetchCareers();
     } catch (err) {
       console.error('Error deleting career:', err);
+      toast.error('Could not delete the job. Please try again.');
     }
   };
 
@@ -219,8 +229,8 @@ export default function CareersAdmin() {
         </button>
       </div>
 
-      <div className="bg-slate-900 border border-white/10 rounded-2xl overflow-hidden">
-        <table className="w-full text-left border-collapse">
+      <div className="bg-slate-900 border border-white/10 rounded-2xl overflow-x-auto">
+        <table className="w-full min-w-[640px] text-left border-collapse">
           <thead>
             <tr className="border-b border-white/5 bg-slate-800/50">
               <th className="p-4 text-xs font-semibold text-slate-400 uppercase tracking-wider">Position</th>
@@ -271,7 +281,7 @@ export default function CareersAdmin() {
                         <Edit2 size={16} />
                       </button>
                       <button 
-                        onClick={() => handleDelete(career.id)}
+                        onClick={() => setDeletingCareer(career)}
                         className="p-2 text-red-400 hover:text-white bg-red-500/10 hover:bg-red-500 rounded-lg transition-colors"
                       >
                         <Trash2 size={16} />
@@ -284,6 +294,14 @@ export default function CareersAdmin() {
           </tbody>
         </table>
       </div>
+
+      <ConfirmDialog
+        open={!!deletingCareer}
+        title="Delete job posting?"
+        message={`"${deletingCareer?.title}" will be removed from the careers page. Applications already received are kept.`}
+        onConfirm={handleDelete}
+        onCancel={() => setDeletingCareer(null)}
+      />
     </div>
   );
 }
